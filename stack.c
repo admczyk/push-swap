@@ -18,6 +18,20 @@ void add_node_front(t_stack **stack, t_stack *node)
         *stack = node;
 }
 
+t_stack *last_node(t_stack *stack)
+{
+    while (stack->next != NULL)
+        stack = stack->next;
+    return (stack);
+}
+
+
+void free_node(t_stack *stack)
+{
+    free(stack);
+}
+
+
 void print_stack(t_stack *stack)
 {
     t_stack *current;
