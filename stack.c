@@ -32,33 +32,30 @@ void free_node(t_stack *stack)
 }
 
 
-void print_stack(t_stack *stack)
+void print_stack(t_stack **stack)
 {
     t_stack *current;
 
     if (stack == NULL)
         printf("| NULL |\n");
-    else
+    current = *stack;
+    while(current != NULL)
     {
-        current = stack;
-        while(current != NULL)
-        {
-            printf("| %d |\n", current->num);
-            current = current->next;
-        }
+        printf("| %d |\n", current->num);
+        current = current->next;
     }
+
 }
 
 size_t stack_size(t_stack *stack)
 {
     size_t size;
-    t_stack *current;
 
-    current = stack;
-    while(current != NULL)
+    size = 0;
+    while(stack != NULL)
     {
         size++;
-        current = current->next;
+        stack = stack->next;
     }
     return (size);
 }
