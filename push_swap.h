@@ -13,4 +13,11 @@ typedef struct s_stack
 	struct s_stack   *next;
 }					t_stack;
 
+typedef struct s_all
+{
+    t_stack  *A;
+    t_stack  *B;
+    struct s_all    *next;
+}                   t_all;
+
 #endif
