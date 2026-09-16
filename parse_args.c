@@ -54,79 +54,56 @@ static	int	check_result(char **result)
 	int	k;
 
 	count = 0;
-while (result[count])
+	while (result[count])
 	{
-		if (((result[count][0] == '-' || result[count][0] == '+') && result[count][1] != '\0' ) || ft_isdigit(result[count][0]) == 1)
-		{
-			k = 1;
-			while (ft_isdigit(result[count][k]) == 1)
-				k++;
-			if (result[count][k] != '\0')
-			{
-				free_tab(result, count + 1);
-				return (0);
-			}
-			if (check_numb(result[count]) == 2147483649)
-			{
-				free_tab(result, count + 1);
-				return (0);
-			}
-			count++;
-		}
-		else
+		k = 0;
+		if (result[count][k] == '-' || result[count][k] == '+')
+			k++;
+		if (result[count][k] == '\0' || ft_isdigit(result[count][k]) == 0)
 		{
 			free_tab(result, count + 1);
 			return (0);
 		}
+		while (ft_isdigit(result[count][k]) == 1)
+			k++;
+		if (result[count][k] != '\0' || check_numb(result[count]) == 2147483649)
+		{
+			free_tab(result, count + 1);
+			return (0);
+		}
+		count++;
 	}
 	return (count);
 }
 
-static	int check_duplicates(char **result ,int count)
-{	
-	int	*number;
-	int	i;
-	int	j;
-
-	number = malloc(sizeof(int) * count);
-	if (!number)
-	{
-		free_tab(result, count);
-		return (0);
-	}
-	i = 0;
-	while (result[i])
-	{
-		number[i] = ft_atoi(result[i]);
-		i++;
-	}
-	i = 0;
-	while (i < count)
-	{
-		j = i + 1;
-		while (j < count)
-		{
-			if (number[i] == number[j])
-			{
-				free(number);
-				free_tab(result, count);
-				return (0);
-			}
-			j++;
-		}
-		i++;
-	}
-	free(number);
-	return (1);
-}
-char	**parse_args(int argc, char **argv)
+static	char	**prepare_args(int argc, char **argv)
 {
-	int		count;
 	int		i;
 	char	**result;
 
 	i = 1;
-	count = 0;
+	result = malloc(sizeof(char *) * (argc));
+	if (!result)
+		return (0);
+	while (i < argc)
+	{
+		result[i - 1] = ft_strdup(argv[i]);
+		if (!result[i - 1])
+		{
+			free_tab(result, i - 1);
+			return (0);
+		}
+		i++;
+	}
+	result[i - 1] = NULL;
+	return (result);
+}
+
+char	**parse_args(int argc, char **argv)
+{
+	int		count;
+	char	**result;
+
 	if (argc < 2)
 		return (0);
 	if (argc == 2)
@@ -141,27 +118,11 @@ char	**parse_args(int argc, char **argv)
 		}
 	}
 	else
-	{
-		result = malloc(sizeof(char *) * (argc));
-		if (!result)
-			return (0);
-		while (i < argc)
-		{
-			result[i - 1] = ft_strdup(argv[i]);
-			if (!result[i - 1])
-			{
-				free_tab(result, i - 1);
-				return (0);
-			}
-			i++;
-		}
-		result[i - 1] = NULL;
-	}
+		result = prepare_args(argc, argv);
+	if (!result)
+		return (0);
 	count = check_result(result);
-	if (count == 0)
+	if (count == 0 || check_duplicates(result, count) == 0)
 		return (0);
-	if (check_duplicates(result, count) == 0)
-		return (0);
-	
 	return (result);
 }
