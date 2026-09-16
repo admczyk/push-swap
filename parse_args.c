@@ -50,14 +50,18 @@ static void	free_tab(char **tab, size_t i)
 
 static	int	check_result(char **result)
 {
+	int	count;
+	int	k;
+
+	count = 0;
 while (result[count])
 	{
 		if (((result[count][0] == '-' || result[count][0] == '+') && result[count][1] != '\0' ) || ft_isdigit(result[count][0]) == 1)
 		{
-			j = 1;
-			while (ft_isdigit(result[count][j]) == 1)
-				j++;
-			if (result[count][j] != '\0')
+			k = 1;
+			while (ft_isdigit(result[count][k]) == 1)
+				k++;
+			if (result[count][k] != '\0')
 			{
 				free_tab(result, count + 1);
 				return (0);
@@ -75,6 +79,7 @@ while (result[count])
 			return (0);
 		}
 	}
+	return (count);
 }
 
 char	**parse_args(int argc, char **argv)
@@ -117,31 +122,10 @@ char	**parse_args(int argc, char **argv)
 		}
 		result[i - 1] = NULL;
 	}
-	while (result[count])
-	{
-		if (((result[count][0] == '-' || result[count][0] == '+') && result[count][1] != '\0' ) || ft_isdigit(result[count][0]) == 1)
-		{
-			j = 1;
-			while (ft_isdigit(result[count][j]) == 1)
-				j++;
-			if (result[count][j] != '\0')
-			{
-				free_tab(result, count + 1);
-				return (0);
-			}
-			if (check_numb(result[count]) == 2147483649)
-			{
-				free_tab(result, count + 1);
-				return (0);
-			}
-			count++;
-		}
-		else
-		{
-			free_tab(result, count + 1);
-			return (0);
-		}
-	}
+	count = check_result(result);
+	if (count == 0)
+		return (0);
+	
 	number = malloc(sizeof(int) * count);
 	if (!number)
 	{
