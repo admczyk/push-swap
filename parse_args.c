@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pars.c                                             :+:      :+:    :+:   */
+/*   parsarse_args.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mirychel <mirychel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -17,9 +17,7 @@ static long	check_numb(const char *nptr)
 {
 	long	c;
 	int		z;
-	int		t;
 
-	t = 0;
 	z = 1;
 	c = 0;
 	while (*nptr == ' ' || (*nptr >= 9 && *nptr <= 13))
@@ -33,19 +31,14 @@ static long	check_numb(const char *nptr)
 		nptr++;
 	while ((*nptr >= '0' && *nptr <= '9'))
 	{
-		if (c > 214748364)
+		if (c > (2147483647 - (*nptr - '0')) / 10 && z == 1)
 			return (2147483649);
-		if (c == 214748364 && *nptr >= '8' && z == 1)
-			return (2147483649);
-		if (c == 214748364 && *nptr >= '9' && z == -1)
+		if (c > (2147483648 - (*nptr - '0')) / 10 && z == -1)
 			return (2147483649);
 		c = c * 10 + (*nptr - '0');
 		nptr++;
-		t = 1;
 	}
-	if (t == 1)
-		return (c * z);
-	return (0);
+	return (c * z);
 }
 
 static void	free_tab(char **tab, size_t i)
@@ -53,6 +46,35 @@ static void	free_tab(char **tab, size_t i)
 	while (i > 0)
 		free(tab[--i]);
 	free(tab);
+}
+
+static	int	check_result(char **result)
+{
+while (result[count])
+	{
+		if (((result[count][0] == '-' || result[count][0] == '+') && result[count][1] != '\0' ) || ft_isdigit(result[count][0]) == 1)
+		{
+			j = 1;
+			while (ft_isdigit(result[count][j]) == 1)
+				j++;
+			if (result[count][j] != '\0')
+			{
+				free_tab(result, count + 1);
+				return (0);
+			}
+			if (check_numb(result[count]) == 2147483649)
+			{
+				free_tab(result, count + 1);
+				return (0);
+			}
+			count++;
+		}
+		else
+		{
+			free_tab(result, count + 1);
+			return (0);
+		}
+	}
 }
 
 char	**parse_args(int argc, char **argv)
