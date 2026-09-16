@@ -82,13 +82,48 @@ while (result[count])
 	return (count);
 }
 
+static	int check_duplicates(char **result ,int count)
+{	
+	int	*number;
+	int	i;
+	int	j;
+
+	number = malloc(sizeof(int) * count);
+	if (!number)
+	{
+		free_tab(result, count);
+		return (0);
+	}
+	i = 0;
+	while (result[i])
+	{
+		number[i] = ft_atoi(result[i]);
+		i++;
+	}
+	i = 0;
+	while (i < count)
+	{
+		j = i + 1;
+		while (j < count)
+		{
+			if (number[i] == number[j])
+			{
+				free(number);
+				free_tab(result, count);
+				return (0);
+			}
+			j++;
+		}
+		i++;
+	}
+	free(number);
+	return (1);
+}
 char	**parse_args(int argc, char **argv)
 {
 	int		count;
 	int		i;
-	int		j;
 	char	**result;
-	int		*number;
 
 	i = 1;
 	count = 0;
@@ -125,35 +160,8 @@ char	**parse_args(int argc, char **argv)
 	count = check_result(result);
 	if (count == 0)
 		return (0);
-	
-	number = malloc(sizeof(int) * count);
-	if (!number)
-	{
-		free_tab(result, count);
+	if (check_duplicates(result, count) == 0)
 		return (0);
-	}
-	i = 0;
-	while (result[i])
-	{
-		number[i] = ft_atoi(result[i]);
-		i++;
-	}
-	i = 0;
-	while (i < count)
-	{
-		j = i + 1;
-		while (j < count)
-		{
-			if (number[i] == number[j])
-			{
-				free(number);
-				free_tab(result, count);
-				return (0);
-			}
-			j++;
-		}
-		i++;
-	}
-	free(number);
+	
 	return (result);
 }
