@@ -17,7 +17,10 @@ void    simple_sort(t_stack **a)
 {
     int     count;
     t_stack *current;
+    int i;
+    int j;
 
+    i = 0;
     count = 0;
     current = *a;
     while (current != NULL)
@@ -25,16 +28,29 @@ void    simple_sort(t_stack **a)
         current = current->next;
         count++;
     }
-        while (current != NULL)
+    if (count < 2)
+    return;
+        while (i < count - 1)
     {
+        j = 0;
+        while (j < count - i - 1)
+        {
         if((*a)-> next != NULL)
         {
-            if((*a)->num > (*a)->next->num)
+            if((*a)->num < (*a)->next->num)
             {
                 sa(a);
             }
             ra(a);
         }
-        count ++;
+        j++;
+       }
+       pb(a);
+       i++;
+    }
+    while (count != 0 )
+    {
+        pa(a);
+        count--;
     }
 }
