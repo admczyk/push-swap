@@ -8,6 +8,6 @@
 "editor.renderWhitespace": "all",
 "files.trimTrailingWhitespace": true,
 "files.insertFinalNewline": true,
-"norminette.command": "C:\\Users\\milen\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\norminette.exe",
+"42norminette.command": "C:\\Users\\milen\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\norminette.exe",
 "norminette.fileregex": ".*\\.[ch]$"
 }

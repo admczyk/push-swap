@@ -37,21 +37,21 @@ void	simple_sort(t_stack **a)
 	current = *a;
 	count = count_h(current);
 	if (count < 2)
-	return;
-		while (i < count - 1)
+		return ;
+	while (i < count - 1)
 	{
 		j = 0;
 		while (j < count - i - 1)
 		{
-		if((*a)->num < (*a)->next->num)
-			sa(a);
-		ra(a);
-		j++;
+			if ((*a)->num < (*a)->next->num)
+				sa(a);
+			ra(a);
+			j++;
 		}
 		pb(a);
 		i++;
 	}
-	while (count != 0 )
+	while (count != 0)
 	{
 		pa(a);
 		count--;
