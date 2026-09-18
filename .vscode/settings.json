@@ -2,5 +2,9 @@
 	"C_Cpp.errorSquiggles": "enabled",
 	"editor.insertSpaces": false,
 	"editor.detectIndentation": false,
-	"editor.useTabStops": false
-}
+	"editor.useTabStops": false,
+    "editor.tabSize": 4,
+"editor.insertSpaces": false,
+"editor.renderWhitespace": "all",
+"files.trimTrailingWhitespace": true,
+"files.insertFinalNewline": true,
