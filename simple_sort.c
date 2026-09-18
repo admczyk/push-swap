@@ -13,6 +13,19 @@
 #include "push_swap.h"
 #include "libt.h"
 
+static  int count_h(t_stack *current)
+{
+    int count_h;
+
+    count_h = 0;
+  while (current != NULL)
+    {
+        current = current->next;
+        count_h++;
+    }
+    return (count_h);
+}
+
 void    simple_sort(t_stack **a)
 {
     int     count;
@@ -21,13 +34,8 @@ void    simple_sort(t_stack **a)
     int j;
 
     i = 0;
-    count = 0;
     current = *a;
-    while (current != NULL)
-    {
-        current = current->next;
-        count++;
-    }
+    count = count_h(current);
     if (count < 2)
     return;
         while (i < count - 1)
@@ -35,14 +43,9 @@ void    simple_sort(t_stack **a)
         j = 0;
         while (j < count - i - 1)
         {
-        if((*a)-> next != NULL)
-        {
-            if((*a)->num < (*a)->next->num)
-            {
-                sa(a);
-            }
-            ra(a);
-        }
+        if((*a)->num < (*a)->next->num)
+             sa(a);
+        ra(a);
         j++;
        }
        pb(a);
