@@ -26,6 +26,15 @@ static	int	count_h(t_stack *current)
 	return (count_h);
 }
 
+static	void	come_back(t_stack **a, int count)
+{
+	while (count != 0)
+	{
+		pa(a);
+		count--;
+	}
+}
+
 void	simple_sort(t_stack **a)
 {
 	int		count;
@@ -51,9 +60,5 @@ void	simple_sort(t_stack **a)
 		pb(a);
 		i++;
 	}
-	while (count != 0)
-	{
-		pa(a);
-		count--;
-	}
+	come_back (a, count);
 }
