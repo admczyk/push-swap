@@ -45,6 +45,7 @@ void	medium_sort(t_stack **a, t_stack **b)
 			
 		szukanie po kolei w b i przenoszenie do a
 		liczenie pozycji
+		
 		{
 			if (current->num == szukana_wartosc)
 				return (position);
