@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/09/19 12:41:14 by marvin           ###   ########.fr       */
+/*   Updated: 2026/09/19 12:59:53 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef struct s_stack
 char	**parse_args(int argc, char **argv);
 int		check_duplicates(char **result, int count);
 
-void	swap(t_stack **stack);
 void	sa(t_stack **stack_A);
 void	sb(t_stack **stack_B);
 void	ss(t_stack **stack_A, t_stack **stack_B);
@@ -36,12 +35,10 @@ void	ss(t_stack **stack_A, t_stack **stack_B);
 void	pa(t_stack **stack_A);
 void	pb(t_stack **stack_B);
 
-void	rotate(t_stack **stack);
 void	ra(t_stack **stack_A);
 void	rb(t_stack **stack_B);
 void	rr(t_stack **stack_A, t_stack **stack_B);
 
-void	reverse_rotate(t_stack **stack);
 void	rra(t_stack **stack_A);
 void	rrb(t_stack **stack_B);
 void	rrr(t_stack **stack_A, t_stack **stack_B);
