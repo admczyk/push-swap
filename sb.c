@@ -6,11 +6,10 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/09/19 12:58:50 by marvin           ###   ########.fr       */
+/*   Updated: 2026/09/19 13:06:06 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 
 static void	swap(t_stack **stack)
 {
