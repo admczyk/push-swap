@@ -26,20 +26,15 @@ void	medium_sort(t_stack **a, t_stack **b)
 	int		bucket_size;
 	int		min_rank;
 	int		max_rank;
-	
-	
+
 	size = stack_size(*a);
 	size_p = size;
-	
-		//sqrt wielkość bucketu
-		bucket_size = 1;
-		while (bucket_size * bucket_size <= size)
-			bucket_size++;
-		return(bucket_size - 1);
-	
-		min_rank = 1;
+	bucket_size = 1;
+	while (bucket_size * bucket_size <= size)
+		bucket_size++;
+	return (bucket_size - 1);
+	min_rank = 1;
 	max_rank = bucket_size;
-		//pętla bucketowa
 	while (min_rank <= size)
 	{
 		pushed = 0;
@@ -52,11 +47,10 @@ void	medium_sort(t_stack **a, t_stack **b)
 				if (current->num < (*a)->num)
 					count++;
 				current = current->next;
-			}	
-		rank = count + 1;
-		
+			}
+			rank = count + 1;
 			if (rank >= min_rank && rank <= max_rank)
-			{	
+			{
 				pb(a, b);
 				pushed++;
 			}
@@ -64,15 +58,13 @@ void	medium_sort(t_stack **a, t_stack **b)
 				ra(a);
 		}
 		min_rank = max_rank + 1;
-	if (max_rank + bucket_size > size)
-		max_rank = size;
-	else
-		max_rank = max_rank + bucket_size;
+		if (max_rank + bucket_size > size)
+			max_rank = size;
+		else
+			max_rank = max_rank + bucket_size;
 	}
-			//szukanie po kolei w b i przenoszenie do a
-		//liczenie pozycji
-		while(size_p > 0 )
-		{
+	while (size > 0)
+	{
 		current = *b;
 		position = 0;
 		while (current != NULL)
@@ -84,17 +76,17 @@ void	medium_sort(t_stack **a, t_stack **b)
 		}
 		count_rrb = size - position;
 		if (position <= size / 2)
-			{
+		{
 			while (position-- > 0)
 				rb(b);
-			}
+		}
 		else
-			{
+		{
 			while (count_rrb-- > 0)
 				rrb(b);
-			}
-			pa(a, b);
+		}
+		pa(a, b);
 		size_p--;
 		size--;
-		}
+	}
 }
