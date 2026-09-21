@@ -13,25 +13,35 @@
 #include "push_swap.h"
 #include "libft.h"
 
+static int	get_rank(t_stack *a)
+{
+	t_stack	*current;
+	int		count;
+	int		rank;
+
+	current = a;
+	count = 0;
+	while (current != NULL)
+	{
+		if (current->num < a->num)
+			count++;
+		current = current->next;
+	}
+	rank = count + 1;
+	return (rank);
+}
+
 static void	first_sort(t_stack **a, t_stack **b, int min_rank, int max_rank)
 {
 	t_stack	*current;
 	int		pushed;
-	int		count;
 	int		rank;
 
 	pushed = 0;
 	while (pushed <= max_rank - min_rank)
 	{
 		current = *a;
-		count = 0;
-		while (current != NULL)
-		{
-			if (current->num < (*a)->num)
-				count++;
-			current = current->next;
-		}
-		rank = count + 1;
+		rank = get_rank(current);
 		if (rank >= min_rank && rank <= max_rank)
 		{
 			pb(a, b);
@@ -49,7 +59,7 @@ static int	back_a(t_stack **a, t_stack **b, int size)
 	t_stack	*current;
 
 	current = *b;
-	position = position(current, size_b);
+	position = get_position(*current, size);
 	count_rrb = size - position;
 	if (position <= size / 2)
 	{
@@ -66,14 +76,16 @@ static int	back_a(t_stack **a, t_stack **b, int size)
 	return (size);
 }
 
-static int	position(t_stack *current, int size)
+static int	get_position(t_stack *current)
 {
-	int		position;
+	int	position;
+	int	rank;
 
+	rank = get_rank(current);
 	position = 0;
 	while (current != NULL)
 	{
-		if (current->num == size)
+		if (current->num == rank)
 			return (position);
 		position++;
 		current = current->next;
@@ -82,7 +94,6 @@ static int	position(t_stack *current, int size)
 
 void	medium_sort(t_stack **a, t_stack **b)
 {
-	t_stack	*current;
 	int		size;
 	int		bucket_size;
 	int		min_rank;
@@ -92,7 +103,7 @@ void	medium_sort(t_stack **a, t_stack **b)
 	bucket_size = 1;
 	while (bucket_size * bucket_size <= size)
 		bucket_size++;
-	return (bucket_size - 1);
+	bucket_size = bucket_size - 1;
 	min_rank = 1;
 	max_rank = bucket_size;
 	while (min_rank <= size)
