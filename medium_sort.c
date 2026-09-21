@@ -13,22 +13,82 @@
 #include "push_swap.h"
 #include "libft.h"
 
+static void	first_sort(t_stack **a, t_stack **b, int min_rank, int max_rank)
+{
+	t_stack	*current;
+	int		pushed;
+	int		count;
+	int		rank;
+
+	pushed = 0;
+	while (pushed <= max_rank - min_rank)
+	{
+		current = *a;
+		count = 0;
+		while (current != NULL)
+		{
+			if (current->num < (*a)->num)
+				count++;
+			current = current->next;
+		}
+		rank = count + 1;
+		if (rank >= min_rank && rank <= max_rank)
+		{
+			pb(a, b);
+			pushed++;
+		}
+		else
+			ra(a);
+	}
+}
+
+static int	back_a(t_stack **a, t_stack **b, int size)
+{
+	int		position;
+	int		count_rrb;
+	t_stack	*current;
+
+	current = *b;
+	position = position(current, size_b);
+	count_rrb = size - position;
+	if (position <= size / 2)
+	{
+		while (position-- > 0)
+			rb(b);
+	}
+	else
+	{
+		while (count_rrb-- > 0)
+			rrb(b);
+	}
+	pa(a, b);
+	size--;
+	return (size);
+}
+
+static int	position(t_stack *current, int size)
+{
+	int		position;
+
+	position = 0;
+	while (current != NULL)
+	{
+		if (current->num == size)
+			return (position);
+		position++;
+		current = current->next;
+	}
+}
+
 void	medium_sort(t_stack **a, t_stack **b)
 {
 	t_stack	*current;
-	int		rank;
-	int		count;
-	int		pushed;
-	int		count_rrb;
-	int		position;
 	int		size;
-	int		size_p;
 	int		bucket_size;
 	int		min_rank;
 	int		max_rank;
 
 	size = stack_size(*a);
-	size_p = size;
 	bucket_size = 1;
 	while (bucket_size * bucket_size <= size)
 		bucket_size++;
@@ -37,26 +97,7 @@ void	medium_sort(t_stack **a, t_stack **b)
 	max_rank = bucket_size;
 	while (min_rank <= size)
 	{
-		pushed = 0;
-		while (pushed <= max_rank - min_rank)
-		{
-			current = *a;
-			count = 0;
-			while (current != NULL)
-			{
-				if (current->num < (*a)->num)
-					count++;
-				current = current->next;
-			}
-			rank = count + 1;
-			if (rank >= min_rank && rank <= max_rank)
-			{
-				pb(a, b);
-				pushed++;
-			}
-			else
-				ra(a);
-		}
+		first_sort(*a, *b, min_rank, max_rank);
 		min_rank = max_rank + 1;
 		if (max_rank + bucket_size > size)
 			max_rank = size;
@@ -64,29 +105,5 @@ void	medium_sort(t_stack **a, t_stack **b)
 			max_rank = max_rank + bucket_size;
 	}
 	while (size > 0)
-	{
-		current = *b;
-		position = 0;
-		while (current != NULL)
-		{
-			if (current->num == size_p)
-				return (position);
-			position++;
-			current = current->next;
-		}
-		count_rrb = size - position;
-		if (position <= size / 2)
-		{
-			while (position-- > 0)
-				rb(b);
-		}
-		else
-		{
-			while (count_rrb-- > 0)
-				rrb(b);
-		}
-		pa(a, b);
-		size_p--;
-		size--;
-	}
+		size = back_a(*a, *b, size);
 }
