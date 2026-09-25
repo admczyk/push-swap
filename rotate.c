@@ -6,9 +6,9 @@ t_stack *rotate(t_stack *stack)
     t_stack *head;
     t_stack *last;
 
+    head = stack;
     if (stack_size(stack) > 1)
     {
-        head = stack;
         last = last_node(head);
         last->next = create_new_node(head->num);
         temp = head;
@@ -39,7 +39,7 @@ t_all *rb(t_all *strct)
 }
 
 /*
-    Does rotate_a() and rotate_b() at the same time.
+    Does ra() and rb() at the same time.
 */
 t_all *rr(t_all *strct)
 {
