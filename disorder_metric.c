@@ -37,9 +37,8 @@ double	compute_disorder(t_stack *stack)
 	/*
 		Do usunięcia pod koniec, na razie zostawiam w razie jakby
 		coś miało się popsuć jakimś cudem :)
-
-	printf("Total pairs: %.0f\n", total_pairs);
-	printf("Mistakes: %.0f\n", mistakes);
-	return (mistakes / total_pairs);
 	*/
+	// printf("Total pairs: %.0f\n", total_pairs);
+	// printf("Mistakes: %.0f\n", mistakes);
+	return (mistakes / total_pairs);
 }

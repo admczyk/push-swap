@@ -1,131 +1,78 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                            :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/09/11 17:27:15 by kadamczy         ###   ########.fr       */
+/*   Created: 2026/10/06 19:40:39 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/06 19:40:39 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <string.h>
 #include "push_swap.h"
-#include "stack.c"
-#include "swap.c"
-#include "push.c"
-#include "rotate.c"
-#include "rev_rotate.c"
-#include "disorder_metric.c"
-#include "complex_algorithm.c"
+#include "parse_args.c"
 
-int	main()
+
+int main(int argc, char **argv)
 {
-    /*
-        ============
-        STACK VALUES
-        ============
-    */
-    //int tabA[9] = {19, 17, 15, 12, 16, 18, 4, 11, 13};
-    //int tabA[8] = {-3, -111, 0, 10, 88, 22, 67, 7};
-    //int tabA[7] = {1, 3, 2, 4, 5, 6, 0};
-    //int tabB[2] = {10, 20};
+    t_config config;
+    int idx;
 
-    int tabA[20] = {
-        -2147483648,  // INT_MIN
-            2147483647,  // INT_MAX
-                    0,  // Zero
-                    -1,  // Blisko zera (ujemna)
-                    1,  // Blisko zera (dodatnia)
-        -2147483647,  // INT_MIN + 1
-            2147483646,  // INT_MAX - 1
-        -1000000000,  // Duża ujemna
-            1000000000,  // Duża dodatnia
-                -10000,  // Średnia ujemna
-                10000,  // Średnia dodatnia
-                -42,  // Mała ujemna
-                    42,  // Mała dodatnia
-                    -2,  // Bardzo mała ujemna
-                    2,   // Bardzo mała dodatnia
-                    -5,  // Dodatkowy punkt ujemny
-                    5,  // Dodatkowy punkt dodatni
-        -1000000001,  // Blisko dużej ujemnej
-            1000000001,  // Blisko dużej dodatniej
-        -1073741824   // INT_MIN / 2 (połowa zakresu ujemnego)
-        };
+    config.simple_flag = 0;
+    config.medium_flag = 0;
+    config.complex_flag = 0;
+    config.adaptive_flag = 0;
+    idx = 1;
 
-    t_all *test;
+    if (argc < 2)
+        return (11);
 
-    test = malloc(sizeof(t_all));
-    if (test == NULL)
-        return (1);
-
-    test->A = NULL;
-    test->B = NULL;
-    test->next = NULL;
-
-    t_stack *new_node = NULL;
-
-    /*
-        =====================
-        LOOP CREATING STACK A
-        =====================
-    */
-    int i = 0;
-    while (i < 20)
+    // zamień na ft_strcmp
+    if (strcmp(argv[1], "--simple") == 0)
     {
-        new_node = create_new_node(tabA[i]);
-        add_node_back(&test->A, new_node);
-        i++;
+        config.simple_flag = 1;
+        idx++;
+    }
+    else if (strcmp(argv[1], "--medium") == 0)
+    {
+        config.medium_flag = 1;
+        idx++;
+    }
+    else if (strcmp(argv[1], "--complex") == 0)
+    {
+        config.complex_flag = 1;
+        idx++;
+    }
+    else if (strcmp(argv[1], "--adaptive") == 0)
+    {
+        config.adaptive_flag = 1;
+        idx++;
     }
 
-    /*
-        =====================
-        LOOP CREATING STACK B
-        =====================
-    */
-    // int j = 0;
-    // while (j < 2)
-    // {
-    //     new_node = create_new_node(tabB[j]);
-    //     add_node_back(&test->B, new_node);
-    //     j++;
-    // }
+    config.count = argc - idx;
+    if (config.count == 0)
+        return (0);
+    
+    config.numbers = malloc(sizeof(int) * config.count);
+    if (config.numbers == NULL)
+        return (1);
 
-    print_stack(&test->A);
-    printf("Stack A\n\n");
-    print_stack(&test->B);
-    printf("Stack B\n\n");
-    // printf("Stack A size: %d\n", (int)stack_size(A));
-    // printf("Stack B size: %d", (int)stack_size(B));
+    int num = 0;
 
-    // ss(&test->A, &test->B);
-    // print_stack(&test->A);
-    // printf("Stack A\n\n");
-    // print_stack(&test->B);
-    // printf("Stack B\n\n");
+    while (idx < argc)
+    {
+        config.numbers[num] = check_numb(argv[idx]);
+        idx++;
+        num++;
+    }
 
-    // ra(test);
-    // print_stack(&test->A);
-    // printf("Stack A\n\n");
-    // printf("Stack A size: %d\n", (int)stack_size(test->A));
+    int i = 0;
 
-    // rb(test);
-    // print_stack(&test->B);
-    // printf("Stack B\n\n");
-    // printf("Stack B size: %d\n", (int)stack_size(test->B));
-
-    // pb(test);
-    // pb(test);
-    // pb(test);
-    // print_stack(&test->A);
-    // printf("Stack A\n\n");
-    // printf("Stack A size: %d\n", (int)stack_size(test->A));
-    // print_stack(&test->B);
-    // printf("Stack B\n\n");
-    // printf("Stack B size: %d\n", (int)stack_size(test->B));
-
-    // printf("%.3lf", compute_disorder(A));
-
-    complex(test);  
+    while (i < config.count)
+    {
+        printf("%d\n", config.numbers[i]);
+        i++;
+    }
 }

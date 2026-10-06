@@ -28,27 +28,16 @@ void	swap(t_stack **stack)
 	}
 }
 
-/*
-    Swaps the first two elements at the top of stack A.
-    Does nothing if there is only one or no elements.
-*/
 void	sa(t_stack **stack_A)
 {
 	swap(stack_A);
 }
 
-/*
-    Swaps the first two elements at the top of stack B.
-    Does nothing if there is only one or no elements.
-*/
 void	sb(t_stack **stack_B)
 {
 	swap(stack_B);
 }
 
-/*
-    Does swap_a() and swap_b() at the same time.
-*/
 void	ss(t_stack **stack_A, t_stack **stack_B)
 {
 	swap(stack_A);

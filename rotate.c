@@ -30,29 +30,19 @@ t_stack *rotate(t_stack *stack)
     return (head);
 }
 
-/*
-    Shift up all elements of stack A by one.
-    The first element becomes the last one.
-*/
+
 t_all *ra(t_all *strct)
 {
     strct->A = rotate(strct->A);
     return (strct);
 }
 
-/*
-    Shift up all elements of stack B by one.
-    The first element becomes the last one.
-*/
 t_all *rb(t_all *strct)
 {
     strct->B = rotate(strct->B);
     return (strct);
 }
 
-/*
-    Does ra() and rb() at the same time.
-*/
 t_all *rr(t_all *strct)
 {
     strct->A = rotate(strct->A);

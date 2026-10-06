@@ -37,23 +37,12 @@ void sort_B(t_all *strct, int left, int right, int sorted_count)
     int i;
 
     pivot = strct->B->num;
-    printf("Pivot stos B: %d\n", pivot);
 
     i = 0; 
     if (right == 1)
     {
         strct = pa(strct);
-        
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        printf("        STOS PO x KROKU        \n");
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        print_stack(&strct->A);
-        printf("--A--\n\n");
-        print_stack(&strct->B);
-        printf("--B--\n\n");
-        printf("Posortowane:\t\t%d\n", sorted_count);
-        printf("Stos A:\t%d\t\tStos B:\t%d\n", stack_size(strct->A), stack_size(strct->B));
-
+        printf("pa\n");
         
         sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
     }
@@ -62,21 +51,18 @@ void sort_B(t_all *strct, int left, int right, int sorted_count)
         while (i <= right)
         {
             if (strct->B->num > pivot)
+            {
                 strct = pa(strct);
+                printf("pa\n");
+            }
             else if (stack_size(strct->B) > 1)
+            {
                 strct = rb(strct);
+                printf("rb\n");
+            }
             i++;
         }
-
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        printf("        STOS PO x KROKU        \n");
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        print_stack(&strct->A);
-        printf("--A--\n\n");
-        print_stack(&strct->B);
-        printf("--B--\n\n");
-        printf("Posortowane:\t\t%d\n", sorted_count);
-        printf("Stos A:\t%d\t\tStos B:\t%d\n", stack_size(strct->A), stack_size(strct->B));
+        
         sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
     }
 }
@@ -89,7 +75,6 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
     int pb_counter;
 
     pivot = strct->A->num;
-    printf("Pivot stos A: %d\n", pivot);
 
     if ((left - sorted_count) == 0)
         if (right != 0)
@@ -104,36 +89,22 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
     else if ((left - sorted_count) == 1)
     {
         if (strct->A->num > strct->A->next->num)
+        {
             sa(&strct->A);
+            printf("sa\n");
+        }
         sorted_count += 1;
-
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        printf("        STOS PO x KROKU        \n");
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        print_stack(&strct->A);
-        printf("--A--\n\n");
-        print_stack(&strct->B);
-        printf("--B--\n\n");
-        printf("Posortowane:\t\t%d\n", sorted_count);
-        printf("Stos A:\t%d\t\tStos B:\t%d\n", stack_size(strct->A), stack_size(strct->B));
 
         sort_A(strct, left, right, sorted_count);
     }
     else if ((left - sorted_count) == 2)
     {
         if (strct->A->num > strct->A->next->num)
+        {
             sa(&strct->A);
+            printf("sa\n");
+        }
         sorted_count += 2;
-
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        printf("        STOS PO x KROKU        \n");
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        print_stack(&strct->A);
-        printf("--A--\n\n");
-        print_stack(&strct->B);
-        printf("--B--\n\n");
-        printf("Posortowane:\t\t%d\n", sorted_count);
-        printf("Stos A:\t%d\t\tStos B:\t%d\n", stack_size(strct->A), stack_size(strct->B));
 
         sort_B(strct, left, right, sorted_count);
     }
@@ -147,11 +118,13 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
             if (strct->A->num < pivot)
             {
                 strct = pb(strct);
+                printf("pb\n");
                 pb_counter++;
             }
             else
             {
                 strct = ra(strct);
+                printf("ra\n");
                 ra_counter++;
             }
             i++;
@@ -159,28 +132,20 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
         if (pb_counter == 0)
         {
             strct = rra(strct);
+            printf("rra\n");
             strct = pb(strct);
+            printf("pb\n");
             ra_counter--;
         }
         while (ra_counter--)
         {
             strct = rra(strct);
+            printf("rra\n");
         }
-
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        printf("        STOS PO x KROKU        \n");
-        printf("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-        print_stack(&strct->A);
-        printf("--A--\n\n");
-        print_stack(&strct->B);
-        printf("--B--\n\n");
-        printf("Posortowane:\t\t%d\n", sorted_count);
-        printf("Stos A:\t%d\t\tStos B:\t%d\n", stack_size(strct->A), stack_size(strct->B));
 
         sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
     }
 }
-
 
 void complex(t_all *strct)
 {
