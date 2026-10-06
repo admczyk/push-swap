@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   complex_algorithm.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/06 17:32:41 by kadamczy         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void sort_A(t_all *strct, int left, int right, int sorted_count);
@@ -74,6 +86,7 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
     int pivot;
     int i;
     int ra_counter;
+    int pb_counter;
 
     pivot = strct->A->num;
     printf("Pivot stos A: %d\n", pivot);
@@ -128,16 +141,26 @@ void sort_A(t_all *strct, int left, int right, int sorted_count)
     {
         i = 0; 
         ra_counter = 0;
+        pb_counter = 0;
         while (i <= (left - sorted_count))
         {
             if (strct->A->num < pivot)
+            {
                 strct = pb(strct);
+                pb_counter++;
+            }
             else
             {
                 strct = ra(strct);
                 ra_counter++;
             }
             i++;
+        }
+        if (pb_counter == 0)
+        {
+            strct = rra(strct);
+            strct = pb(strct);
+            ra_counter--;
         }
         while (ra_counter--)
         {

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/06 17:32:48 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/06 17:32:48 by kadamczy         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 # include "push_swap.h"
 
 t_stack *create_new_node(int num)
@@ -12,12 +24,6 @@ t_stack *create_new_node(int num)
     return (node);
 }
 
-void add_node_front(t_stack **stack, t_stack *node)
-{
-        node->next = *stack;
-        *stack = node;
-}
-
 t_stack *last_node(t_stack *stack)
 {
     while (stack->next != NULL)
@@ -25,6 +31,28 @@ t_stack *last_node(t_stack *stack)
     return (stack);
 }
 
+void	add_node_back(t_stack **stack, t_stack *new)
+{
+	t_stack	*head;
+	t_stack	*last;
+
+	if (stack == NULL || new == NULL)
+		return ;
+	if (*stack == NULL)
+		*stack = new;
+	else
+	{
+		head = *stack;
+		last = last_node(head);
+		last->next = new;
+	}
+}
+
+void add_node_front(t_stack **stack, t_stack *node)
+{
+        node->next = *stack;
+        *stack = node;
+}
 
 void free_node(t_stack *stack)
 {

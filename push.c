@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/06 17:32:59 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/06 17:32:59 by kadamczy         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 /*
@@ -26,7 +38,7 @@ t_all *pa(t_all *strct)
 
 /*
     Take the first element at the top of A and put it at the top of B.
-    Do nothing if A is empty.
+    Do nothing if  is empty.
 */
 t_all *pb(t_all *strct)
 {
