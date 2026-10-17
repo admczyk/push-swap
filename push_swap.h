@@ -74,8 +74,8 @@ int *normalized_nums(t_all *stacks, int *sorted_nums, int size);
 int *normalization_sort(t_all *stacks, int size);
 
 
-void	simple_sort(t_all *stacks);
-void    medium_sort(t_all *stacks);
+void	simple_sort(t_stack **a);
+void    medium_sort(t_stack **a, t_stack **b);
 // ---------------------------------
 
 
