@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/17 04:49:09 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 19:52:22 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,41 @@ typedef struct s_config {
     int medium_flag;
     int complex_flag;
     int adaptive_flag;
+    int benchmark_flag;
     int idx;
     int count;
     int *numbers;
 }                   t_config;
+
+typedef struct s_bench {
+    double disorder;
+    char *strategy;
+    long total;
+    long *push;
+    long *swap;
+    long *rotate;
+    long *rev_rotate;
+}                   t_bench;
+// typedef struct s_bench {
+//     double disorder;
+//     char strategy;
+//     long total;
+    
+//     long total_sa;
+//     long total_sb;
+//     long total_ss;
+
+//     long total_pa;
+//     long total_pb;
+
+//     long total_ra;
+//     long total_rb;
+//     long total_rr;
+
+//     long total_rra;
+//     long total_rrb;
+//     long total_rrr;
+// }                   t_bench;
 
 typedef struct s_stack
 {
@@ -45,6 +76,7 @@ typedef struct s_all
 // ----- DO USUNIECIA FINALNIE -----
 int main(int argc, char **argv);
 
+int	check_duplicates(char **result, int count);
 long	check_numb(const char *nptr);
 void	free_tab(char **tab, size_t i);
 int	ft_atoi(const char *str);
@@ -55,7 +87,7 @@ char	*ft_strdup(const char *str);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 size_t	ft_strlen(const char *str);
 void	*ft_memcpy(void *d, const void *s, size_t len);
-void	ft_putendl_fd(char *s, int fd);
+void	ft_putendl_fd(char *s, int fd, int nxt);
 
 void add_node_front(t_stack **stack, t_stack *node);
 t_stack	*create_new_node(int num);
@@ -65,10 +97,17 @@ void free_node(t_stack *stack);
 void print_stack(t_stack **stack);
 size_t	stack_size(t_stack *stack);
 
+char *ft_dtoa(double n, int precision);
+char *long_to_str(long num, char *str, int *i);
+int get_len(long n);
+
+char	*ft_itoa(int n);
+int	size_int(int n);
+
 char	**prepare_args(int argc, char **argv);
 char	**parse_args(int argc, char **argv);
 
-void complex(t_all *strct);
+t_bench *complex(t_all *strct, t_bench *benchmark);
 t_all *replace_nums(t_all *stacks, int *norm_nums);
 int *normalized_nums(t_all *stacks, int *sorted_nums, int size);
 int *normalization_sort(t_all *stacks, int size);

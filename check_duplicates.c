@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   check_duplicates.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/09/19 13:08:54 by marvin           ###   ########.fr       */
+/*   Updated: 2026/10/17 15:47:15 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include <stdlib.h>
+#include "push_swap.h"
 
-static void	free_tab(char **tab, size_t i)
-{
-	while (i > 0)
-		free(tab[--i]);
-	free(tab);
-}
+// static void	free_tab(char **tab, size_t i)
+// {
+// 	while (i > 0)
+// 		free(tab[--i]);
+// 	free(tab);
+// }
 
 int	check_duplicates(char **result, int count)
 {

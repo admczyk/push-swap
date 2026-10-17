@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/09/19 13:08:24 by marvin           ###   ########.fr       */
+/*   Updated: 2026/10/17 15:46:58 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include <stdlib.h>
+#include "push_swap.h"
 
-static long	check_numb(const char *nptr)
+long	check_numb(const char *nptr)
 {
 	long	c;
 	int		z;
@@ -41,14 +41,14 @@ static long	check_numb(const char *nptr)
 	return (c * z);
 }
 
-static void	free_tab(char **tab, size_t i)
+void	free_tab(char **tab, size_t i)
 {
 	while (i > 0)
 		free(tab[--i]);
 	free(tab);
 }
 
-static	int	check_result(char **result)
+int	check_result(char **result)
 {
 	int	count;
 	int	k;
@@ -76,7 +76,7 @@ static	int	check_result(char **result)
 	return (count);
 }
 
-static	char	**prepare_args(int argc, char **argv)
+char	**prepare_args(int argc, char **argv)
 {
 	int		i;
 	char	**result;

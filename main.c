@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:40:39 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 04:58:57 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 20:58:26 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,74 +19,88 @@ t_config *set_config(char **argv, t_config *config)
     config->medium_flag = 0;
     config->complex_flag = 0;
     config->adaptive_flag = 0;
+    config->benchmark_flag = 0;
     config->idx = 1;
 
-    // zamień na ft_strcmp
-    if (argv[1] == NULL)
+    while (argv[config->idx] && argv[config->idx][0] == '-' && argv[config->idx][1] == '-')
+    {
+        if (strcmp(argv[config->idx], "--bench") == 0)
+        {
+            if (config->benchmark_flag == 1)
+                return (NULL); // Podwójna flaga bench to błąd
+            config->benchmark_flag = 1;
+        }
+        else if (strcmp(argv[config->idx], "--simple") == 0)
+        {
+            if (config->simple_flag || config->medium_flag || config->complex_flag || config->adaptive_flag)
+                return (NULL); // Konflikt: wybrano już inną strategię
+            config->simple_flag = 1;
+        }
+        else if (strcmp(argv[config->idx], "--medium") == 0)
+        {
+            if (config->simple_flag || config->medium_flag || config->complex_flag || config->adaptive_flag)
+                return (NULL);
+            config->medium_flag = 1;
+        }
+        else if (strcmp(argv[config->idx], "--complex") == 0)
+        {
+            if (config->simple_flag || config->medium_flag || config->complex_flag || config->adaptive_flag)
+                return (NULL);
+            config->complex_flag = 1;
+        }
+        else if (strcmp(argv[config->idx], "--adaptive") == 0)
+        {
+            if (config->simple_flag || config->medium_flag || config->complex_flag || config->adaptive_flag)
+                return (NULL);
+            config->adaptive_flag = 1;
+        }
+        else
+        {
+            return (NULL); // Nieznana flaga -> błąd
+        }
+        config->idx++; // Przechodzimy do następnego argumentu
+    }
+
+    // Jeśli użytkownik nie podał żadnej strategii sortowania, ustawiamy domyślną (np. adaptive)
+    if (!config->simple_flag && !config->medium_flag && !config->complex_flag && !config->adaptive_flag)
     {
         config->adaptive_flag = 1;
-        return(config);
     }
-    
-    if (strcmp(argv[1], "--simple") == 0)
-    {
-        config->simple_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--medium") == 0)
-    {
-        config->medium_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--complex") == 0)
-    {
-        config->complex_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--adaptive") == 0)
-    {
-        config->adaptive_flag = 1;
-        config->idx += 1;
-    }
-    else
-        config->adaptive_flag = 1;
 
     return (config);
 }
 
-void adaptive_sort(t_all *stacks)
+t_bench *adaptive_sort(t_all *stacks, t_bench *benchmark)
 {
-    double disorder_value;
-
-    disorder_value = compute_disorder(stacks->A);
-
-    if (disorder_value < 0.2)
+    if (benchmark->disorder < 0.2)
     {
-        printf("Simple");
         simple_sort(stacks);
     }
-    else if (disorder_value < 0.5)
+    else if (benchmark->disorder < 0.5)
     {
-        printf("Medium");
         medium_sort(stacks);
     }
     else
-        complex(stacks);
+        benchmark = complex(stacks, benchmark);
+    return (benchmark);
 }
 
-void choose_algorithm(t_config *config, t_all *stacks)
+t_bench *choose_algorithm(t_config *config, t_all *stacks, t_bench *benchmark)
 {
-    if (stacks == NULL || stacks->A == NULL || stack_size(stacks->A) <= 1)
-        return ;
+    if (!stacks || !stacks->A || stack_size(stacks->A) <= 1 || !benchmark)
+        return (NULL);
     
+    benchmark->disorder = compute_disorder(stacks->A) * 100;
+
     if (config->simple_flag == 1)
         simple_sort(stacks);
     else if (config->medium_flag == 1)
         medium_sort(stacks);
     else if (config->complex_flag == 1)
-        complex(stacks);
+        benchmark = complex(stacks, benchmark);
     else if (config->adaptive_flag == 1)
-        adaptive_sort(stacks);
+        benchmark = adaptive_sort(stacks, benchmark);
+    return (benchmark);
 }
 
 t_config *check_input(int argc, char **argv, t_config *config)
@@ -126,6 +140,7 @@ t_config *check_input(int argc, char **argv, t_config *config)
 t_all *create_stacks(t_config *config)
 {
     t_all *stacks;
+    t_stack *new_node;
     int i;
     
     stacks = malloc(sizeof(t_all));
@@ -139,16 +154,126 @@ t_all *create_stacks(t_config *config)
     i = 0;
     while (i < config->count)
     {
-        add_node_back(&stacks->A, create_new_node(config->numbers[i]));
+        new_node = create_new_node(config->numbers[i]);
+        // if (new_node == NULL)
+        //     free_stacks(stacks);
+        add_node_back(&stacks->A, new_node);
         i++;
     }
-
     return (stacks);
+}
+
+t_bench *create_benchmark(t_config *config)
+{
+    t_bench *benchmark;
+    int i;
+
+    benchmark = malloc(sizeof(t_bench));
+    if (!benchmark)
+        return (NULL);
+
+    benchmark->total = 0;
+    benchmark->push = malloc(sizeof(long) * 2);
+    benchmark->swap = malloc(sizeof(long) * 3);
+    benchmark->rotate = malloc(sizeof(long) * 3);
+    benchmark->rev_rotate = malloc(sizeof(long) * 3);
+    
+    i = 0;
+    while (benchmark->push[i])
+        benchmark->push[i++] = 0;
+    i = 0;
+    while (benchmark->swap[i])
+        benchmark->swap[i++] = 0;
+    i = 0;
+    while (benchmark->rotate[i])
+        benchmark->rotate[i++] = 0;
+    i = 0;
+    while (benchmark->rev_rotate[i])
+        benchmark->rev_rotate[i++] = 0;
+    
+
+    if (config->simple_flag == 1)
+        benchmark->strategy = "Simple / O(n^2)";
+    else if (config->medium_flag == 1)
+        benchmark->strategy = "Medium / O(n√n)";
+    else if (config->complex_flag == 1)
+        benchmark->strategy = "Complex / O(n log n)";
+    else if (config->adaptive_flag == 1)
+        benchmark->strategy = "Adaptive";
+    
+    return (benchmark);
+}
+
+void display_benchmark(t_bench *benchmark)
+{
+    char *num;
+
+    num = ft_dtoa(benchmark->disorder, 2);
+    ft_putendl_fd("[bench] disorder:\t", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    ft_putendl_fd("%", 2, 1);
+    free(num);
+
+    
+    ft_putendl_fd("[bench] strategy:\t", 2, 0);
+    ft_putendl_fd(benchmark->strategy, 2, 1);
+
+    num = ft_itoa(benchmark->total);
+    ft_putendl_fd("[bench] total_ops: \t", 2, 0);
+    ft_putendl_fd(num, 2, 1);
+    free(num);
+
+    num = ft_itoa(benchmark->swap[0]);
+    ft_putendl_fd("[bench] sa: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->swap[1]);
+    ft_putendl_fd("\tsb: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->swap[2]);
+    ft_putendl_fd("\tss: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->push[0]);
+    ft_putendl_fd("\tpa: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->push[1]);
+    ft_putendl_fd("\tpb: ", 2, 0);
+    ft_putendl_fd(num, 2, 1);
+    free(num);
+
+    num = ft_itoa(benchmark->rotate[0]);
+    ft_putendl_fd("[bench] ra: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->rotate[1]);
+    ft_putendl_fd("\trb: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->rotate[2]);
+    ft_putendl_fd("\trr: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->rev_rotate[0]);
+    ft_putendl_fd("\trra: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->rev_rotate[1]);
+    ft_putendl_fd("\trrb: ", 2, 0);
+    ft_putendl_fd(num, 2, 0);
+    free(num);
+    num = ft_itoa(benchmark->rev_rotate[2]);
+    ft_putendl_fd("\trrr: ", 2, 0);
+    ft_putendl_fd(num, 2, 1);
+    free(num);
 }
 
 int main(int argc, char **argv)
 {
     t_all *stacks;
+    t_bench *benchmark;
     t_config *config;
 
     if (argc < 2)
@@ -159,11 +284,12 @@ int main(int argc, char **argv)
         return (1);
 
     config = set_config(argv, config);
+        
 
-    if (argc - config->idx < 1)
+    if (!config || argc - config->idx < 1)
     {
         free(config);
-        ft_putendl_fd("Error", 2);
+        ft_putendl_fd("Error", 2, 1);
         return (1);
     }
     
@@ -175,20 +301,31 @@ int main(int argc, char **argv)
     if (config == NULL)
     {
         free(config);
-        ft_putendl_fd("Error", 2);
+        ft_putendl_fd("Error", 2, 1);
         return (1);
     }
 
     stacks = create_stacks(config);
-    if (stacks == NULL)
+    if (!stacks)
     {
         free(config->numbers);
         free(config);
-        ft_putendl_fd("Error", 2);
+        ft_putendl_fd("Error", 2, 1);
         return (1);
     }
 
-    choose_algorithm(config, stacks);
+    benchmark = create_benchmark(config);
+    if (!benchmark)
+    {
+        free(config);
+        ft_putendl_fd("Error", 2, 1);
+        return (1);
+    }
+
+    benchmark = choose_algorithm(config, stacks, benchmark);
+
+    if (config->benchmark_flag == 1)
+        display_benchmark(benchmark);
 
     // TODO: Zwolnienie pamięci stosów i config na koniec programu przed return (0)
     // ----------------------------------------------------------------------------

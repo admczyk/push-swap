@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 05:07:53 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 20:57:53 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,15 +28,15 @@ int get_max_bit_size(int size)
 }
 
 
-void complex_radix(t_all *stacks)
+t_bench *complex_radix(t_all *stacks, t_bench *benchmark)
 {
     int size;
     int max_bit_size;
     int i;
     int j;
 
-    if (!stacks || !stacks->A)
-        return ;
+    if (!stacks || !stacks->A || !benchmark)
+        return (NULL);
 
     size = 0;
     max_bit_size = 0;
@@ -52,16 +52,28 @@ void complex_radix(t_all *stacks)
             if (!stacks->A)
                 break ;
             if (((stacks->A->num >> i) & 1) == 0)
+            {
                 stacks = pb(stacks);
+                benchmark->push[1]++;
+            }
             else
+            {
                 stacks = ra(stacks);
+                benchmark->rotate[0]++;
+            }
+            benchmark->total++;
             j++;
         }
 
         while (stack_size(stacks->B) > 0)
+        {
             stacks = pa(stacks);
+            benchmark->push[0] += 1;
+            benchmark->total++;
+        }
         i++;
     }
+    return (benchmark);
 }
 
 int *normalization_sort(t_all *stacks, int size)
@@ -161,14 +173,22 @@ t_all *replace_nums(t_all *stacks, int *norm_nums)
 }
 
 
-void complex(t_all *stacks)
+t_bench *complex(t_all *stacks, t_bench *benchmark)
 {
-    int size = stack_size(stacks->A);
-    int *num = normalization_sort(stacks, size);
-    int *norm = normalized_nums(stacks, num, size);
+    int size;
+    int *num;
+    int *norm;
+
+    size = stack_size(stacks->A);
+    num = normalization_sort(stacks, size);
+    norm = normalized_nums(stacks, num, size);
 
     stacks = replace_nums(stacks, norm);
 
-    complex_radix(stacks);
+    benchmark = complex_radix(stacks, benchmark);
 
+    free(num);
+    free(norm);
+    
+    return (benchmark);
 }
