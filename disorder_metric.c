@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder_metric.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/09/11 17:27:15 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/16 21:32:25 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

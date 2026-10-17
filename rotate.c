@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/09/11 17:27:15 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 04:21:36 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,19 @@
 
 t_stack *rotate(t_stack *stack)
 {
-    t_stack *temp;
     t_stack *head;
     t_stack *last;
 
+    if (stack == NULL || stack->next == NULL)
+        return (stack);
+
     head = stack;
-    if (stack_size(stack) > 1)
-    {
-        last = last_node(head);
-        last->next = create_new_node(head->num);
-        temp = head;
-        head = head->next;
-        free_node(temp);
-    }
+    stack = stack->next;
+    
+    last = last_node(stack);
+    last->next = head;
+    head->next = NULL;
+    
     return (head);
 }
 
@@ -34,12 +34,14 @@ t_stack *rotate(t_stack *stack)
 t_all *ra(t_all *strct)
 {
     strct->A = rotate(strct->A);
+    printf("ra\n");
     return (strct);
 }
 
 t_all *rb(t_all *strct)
 {
     strct->B = rotate(strct->B);
+    printf("rb\n");
     return (strct);
 }
 
@@ -47,5 +49,6 @@ t_all *rr(t_all *strct)
 {
     strct->A = rotate(strct->A);
     strct->B = rotate(strct->B);
+    printf("rr\n");
     return (strct);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/09/19 13:06:31 by marvin           ###   ########.fr       */
+/*   Updated: 2026/10/17 03:48:28 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,18 @@ void	swap(t_stack **stack)
 void	sa(t_stack **stack_A)
 {
 	swap(stack_A);
+	printf("sa\n");
 }
 
 void	sb(t_stack **stack_B)
 {
 	swap(stack_B);
+	printf("sb\n");
 }
 
 void	ss(t_stack **stack_A, t_stack **stack_B)
 {
 	swap(stack_A);
 	swap(stack_B);
+	printf("ss\n");
 }

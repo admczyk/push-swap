@@ -6,48 +6,42 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:59 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/06 17:32:59 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 04:21:05 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_all *pa(t_all *strct)
+t_all *pa(t_all *stacks)
 {
-    t_stack *pop_stack;
-    t_stack *push_stack;
-    t_stack *node;
-    
-    pop_stack = strct->B;
-    push_stack = strct->A;
+    t_stack *temp;
 
-    if (stack_size(pop_stack) > 0)
-    {
-        node = pop_stack;
-        add_node_front(&push_stack, create_new_node(node->num));
-        pop_stack = pop_stack->next;
-        strct->A = push_stack;
-        strct->B = pop_stack;
-    }
-    return (strct);
+    if (stacks->B == NULL)
+        return (stacks);
+    
+    temp = stacks->B;
+    stacks->B = stacks->B->next;
+
+    temp->next = stacks->A;
+    stacks->A = temp;
+
+    printf("pa\n");
+    return (stacks);
 }
 
-t_all *pb(t_all *strct)
+t_all *pb(t_all *stacks)
 {
-    t_stack *pop_stack;
-    t_stack *push_stack;
-    t_stack *node;
-    
-    pop_stack = strct->A;
-    push_stack = strct->B;
+    t_stack *temp;
 
-    if (stack_size(pop_stack) > 0)
-    {
-        node = pop_stack;
-        add_node_front(&push_stack, create_new_node(node->num));
-        pop_stack = pop_stack->next;
-        strct->B = push_stack;
-        strct->A = pop_stack;
-    }
-    return (strct);
+    if (stacks->A == NULL)
+        return (stacks);
+    
+    temp = stacks->A;
+    stacks->A = stacks->A->next;
+
+    temp->next = stacks->B;
+    stacks->B = temp;
+
+    printf("pb\n");
+    return (stacks);
 }

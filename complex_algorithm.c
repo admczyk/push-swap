@@ -6,148 +6,169 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/06 17:32:41 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 05:07:53 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void sort_A(t_all *strct, int left, int right, int sorted_count);
-void sort_B(t_all *strct, int left, int right, int sorted_count);
-
-int find_pivot(t_stack *stack, size_t p)
+int get_max_bit_size(int size)
 {
-    t_stack *node;
-    size_t i;    
+    int max_val;
+    int max_bits;
 
-    node = stack;
+    if (size <= 1)
+        return (0);
+
+    max_val = size - 1;
+    max_bits = 0;
+    while (max_val >> max_bits != 0)
+        max_bits++;
+    return (max_bits);
+}
+
+
+void complex_radix(t_all *stacks)
+{
+    int size;
+    int max_bit_size;
+    int i;
+    int j;
+
+    if (!stacks || !stacks->A)
+        return ;
+
+    size = 0;
+    max_bit_size = 0;
+    size = stack_size(stacks->A);
+    max_bit_size = get_max_bit_size(size);
+
     i = 0;
-
-    while (i < p)
+    while (i < max_bit_size)
     {
-        node = node->next;
+        j = 0;
+        while (j < size)
+        {
+            if (!stacks->A)
+                break ;
+            if (((stacks->A->num >> i) & 1) == 0)
+                stacks = pb(stacks);
+            else
+                stacks = ra(stacks);
+            j++;
+        }
+
+        while (stack_size(stacks->B) > 0)
+            stacks = pa(stacks);
         i++;
     }
-    return (node->num);
 }
 
-void sort_B(t_all *strct, int left, int right, int sorted_count)
+int *normalization_sort(t_all *stacks, int size)
 {
-    int pivot;
+    t_stack *temp;
+    int *sorted_nums;
+    int i;
+    int j;
+    int tmp;
+
+    sorted_nums = malloc(sizeof(int) * size);
+    if (sorted_nums == NULL)
+        return (NULL);
+
+    i = 0;
+    temp = stacks->A;
+    while (temp != NULL && i < size)
+    {
+        sorted_nums[i] = temp->num;
+        temp = temp->next;
+        i++;
+    }
+
+    i = 0;
+    while (i < size)
+    {
+        j = 0;
+        while (j < size )
+        {
+            if (sorted_nums[i] < sorted_nums[j])
+                {
+                    tmp = sorted_nums[j];
+                    sorted_nums[j] = sorted_nums[i];
+                    sorted_nums[i] = tmp;
+                }
+            j++;
+        }
+        i++;
+    }
+
+    return (sorted_nums);
+}
+
+int *normalized_nums(t_all *stacks, int *sorted_nums, int size)
+{
+    t_stack *temp;
+    int *norm_nums;
+    int i;
+    int j;
+
+    if (sorted_nums == NULL)
+        return (NULL);
+
+    norm_nums = malloc(sizeof(int) * size);
+    if (norm_nums == NULL)
+        return (NULL);
+
+    i = 0;
+    temp = stacks->A;
+    while (temp != NULL && i < size)
+    {
+        j = 0;
+        while (j < size)
+        {
+            if (temp->num == sorted_nums[j])
+            {
+                norm_nums[i] = j;
+                j = size - 1;
+            }
+            j++;
+        }
+        temp = temp->next;
+        i++;
+    }
+
+    return (norm_nums);
+}
+
+t_all *replace_nums(t_all *stacks, int *norm_nums)
+{
+    t_stack *temp;
     int i;
 
-    pivot = strct->B->num;
+    if (stacks == NULL || stacks->A == NULL || norm_nums == NULL)
+        return (stacks);
 
-    i = 0; 
-    if (right == 1)
+    i = 0;
+    temp = stacks->A;
+    while (temp != NULL)
     {
-        strct = pa(strct);
-        printf("pa\n");
-        
-        sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
+        temp->num = norm_nums[i];
+        temp = temp->next;
+        i++;
     }
-    else
-    {   
-        while (i <= right)
-        {
-            if (strct->B->num > pivot)
-            {
-                strct = pa(strct);
-                printf("pa\n");
-            }
-            else if (stack_size(strct->B) > 1)
-            {
-                strct = rb(strct);
-                printf("rb\n");
-            }
-            i++;
-        }
-        
-        sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
-    }
+
+    return (stacks);
 }
 
-void sort_A(t_all *strct, int left, int right, int sorted_count)
+
+void complex(t_all *stacks)
 {
-    int pivot;
-    int i;
-    int ra_counter;
-    int pb_counter;
+    int size = stack_size(stacks->A);
+    int *num = normalization_sort(stacks, size);
+    int *norm = normalized_nums(stacks, num, size);
 
-    pivot = strct->A->num;
+    stacks = replace_nums(stacks, norm);
 
-    if ((left - sorted_count) == 0)
-        if (right != 0)
-            sort_B(strct, left, right, sorted_count);
-        else
-            printf("Koniec");
-    else if (left == 1)
-    {
-        sorted_count++;
-        sort_B(strct, left, right, sorted_count);
-    }
-    else if ((left - sorted_count) == 1)
-    {
-        if (strct->A->num > strct->A->next->num)
-        {
-            sa(&strct->A);
-            printf("sa\n");
-        }
-        sorted_count += 1;
+    complex_radix(stacks);
 
-        sort_A(strct, left, right, sorted_count);
-    }
-    else if ((left - sorted_count) == 2)
-    {
-        if (strct->A->num > strct->A->next->num)
-        {
-            sa(&strct->A);
-            printf("sa\n");
-        }
-        sorted_count += 2;
-
-        sort_B(strct, left, right, sorted_count);
-    }
-    else
-    {
-        i = 0; 
-        ra_counter = 0;
-        pb_counter = 0;
-        while (i <= (left - sorted_count))
-        {
-            if (strct->A->num < pivot)
-            {
-                strct = pb(strct);
-                printf("pb\n");
-                pb_counter++;
-            }
-            else
-            {
-                strct = ra(strct);
-                printf("ra\n");
-                ra_counter++;
-            }
-            i++;
-        }
-        if (pb_counter == 0)
-        {
-            strct = rra(strct);
-            printf("rra\n");
-            strct = pb(strct);
-            printf("pb\n");
-            ra_counter--;
-        }
-        while (ra_counter--)
-        {
-            strct = rra(strct);
-            printf("rra\n");
-        }
-
-        sort_A(strct, stack_size(strct->A), stack_size(strct->B), sorted_count);
-    }
-}
-
-void complex(t_all *strct)
-{
-    sort_A(strct, stack_size(strct->A), stack_size(strct->B), 0);
 }
