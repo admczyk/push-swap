@@ -1,11 +1,24 @@
 NAME = push_swap
 
-SRC = push.c swap.c rotate.c rev_rotate.c \
-		parse_args.c check_duplicates.c disorder_metric.c \
-		stack.c \
-		complex_algorithm.c simple.c medium.c \
-		ft_split.c ft_strdup.c ft_substr.c ft_strlen.c ft_memcpy.c ft_putend_fd.c \
-		main.c 
+SRC = check_duplicates.c\
+	  complex_algorithm.c \
+	  disorder_metric.c \
+	  ft_memcpy.c \
+	  ft_putend_fd.c \
+	  ft_split.c \
+	  ft_strdup.c \
+	  ft_strlen.c \
+	  ft_substr.c \
+	  main.c \
+	  medium_sort.c \
+	  parse_args.c \
+	  push.c \
+	  rev_rotate.c \
+	  rotate.c \
+	  simple_sort.c \
+	  stack_size.c \
+	  stack.c \
+	  swap.c
 
 OBJ = ${SRC:.c=.o}
 
