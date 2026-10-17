@@ -37,10 +37,10 @@ typedef struct s_stack
 
 typedef struct s_all
 {
-    t_stack  *A;
-    t_stack  *B;
-    struct s_all    *next;
-}                   t_all;
+	t_stack			*A;
+	t_stack			*B;
+	struct s_all	*next;
+}					t_all;
 
 // ----- DO USUNIECIA FINALNIE -----
 int main(int argc, char **argv);
