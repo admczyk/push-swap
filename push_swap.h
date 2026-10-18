@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/18 02:11:36 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 05:23:29 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <unistd.h>
 # include <string.h>
 # include <stdint.h>
+# include <stddef.h>
 
 typedef struct s_config {
     int simple_flag;
@@ -40,26 +41,6 @@ typedef struct s_bench {
     long rotate[3];
     long rev_rotate[3];
 }                   t_bench;
-// typedef struct s_bench {
-//     double disorder;
-//     char strategy;
-//     long total;
-    
-//     long total_sa;
-//     long total_sb;
-//     long total_ss;
-
-//     long total_pa;
-//     long total_pb;
-
-//     long total_ra;
-//     long total_rb;
-//     long total_rr;
-
-//     long total_rra;
-//     long total_rrb;
-//     long total_rrr;
-// }                   t_bench;
 
 typedef struct s_stack
 {
@@ -89,6 +70,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 size_t	ft_strlen(const char *str);
 void	*ft_memcpy(void *d, const void *s, size_t len);
 void	ft_putendl_fd(char *s, int fd, int nxt);
+int	ft_strcmp(const char *str1, const char *str2);
 
 void	add_node_front(t_stack **stack, t_stack *node);
 t_stack	*create_new_node(int num);
@@ -108,15 +90,42 @@ int		size_int(int n);
 char	**prepare_args(int argc, char **argv);
 char	**parse_args(int argc, char **argv);
 
-t_bench *complex(t_all *strct, t_bench *benchmark);
+void complex(t_all *strct, t_bench *benchmark);
 t_all *replace_nums(t_all *stacks, int *norm_nums);
 int *normalized_nums(t_all *stacks, int *sorted_nums, int size);
 int *normalization_sort(t_all *stacks, int size);
 
 
-t_bench	*simple_sort(t_all *stacks, t_bench *benchmark);
-t_bench	*medium_sort(t_all *stacks, t_bench *benchmark);
+void simple_sort(t_all *stacks, t_bench *benchmark);
+void medium_sort(t_all *stacks, t_bench *benchmark);
 
+
+void adaptive_sort(t_all *stacks, t_bench *benchmark);
+void choose_algorithm(t_all *stacks, t_config *config, t_bench *benchmark);
+
+int check_input(int argc, char **argv, t_config *config);
+
+void set_o_notation(t_config *config, t_bench *benchmark);
+void set_strategy(t_config *config, t_bench *benchmark);
+void init_benchmark(t_bench *benchmark);
+t_bench *create_benchmark(t_config *config, t_all *stacks);
+
+int check_algorithm_flag(char *str, t_config *config);
+int check_benchmark_flag(char *str, t_config *config);
+int set_config(char **argv, t_config *config);
+void init_config(t_config *config);
+t_config *create_config(char **argv);
+
+void display_rotate_stats(t_bench *benchmark);
+void display_push_swap_stats(t_bench *benchmark);
+void display_total_ops(t_bench *benchmark);
+void display_disorder_n_strategy(t_bench *benchmark);
+void display_benchmark(t_bench *benchmark);
+
+t_all *create_stacks(t_config *config);
+
+void	sort_short(t_all *stacks, t_bench *benchmark);
+void	sort_medium(t_all *stacks, t_bench *benchmark);
 // ---------------------------------
 
 
@@ -124,23 +133,23 @@ t_bench	*medium_sort(t_all *stacks, t_bench *benchmark);
 char	**parse_args(int argc, char **argv);
 int		check_duplicates(char **result, int count);
 
-t_all	*pa(t_all *strct);
-t_all	*pb(t_all *strct);
+t_all	*pa(t_all *strct, t_bench *benchmark);
+t_all	*pb(t_all *strct, t_bench *benchmark);
 
 void	swap(t_stack *stack);
-void	sa(t_all *stacks);
-void	sb(t_all *stacks);
-void	ss(t_all *stacks);
+void	sa(t_all *stacks, t_bench *benchmark);
+void	sb(t_all *stacks, t_bench *benchmark);
+void	ss(t_all *stacks, t_bench *benchmark);
 
 t_stack*rotate(t_stack *stack);
-t_all	*ra(t_all *strct);
-t_all	*rb(t_all *strct);
-t_all	*rr(t_all *strct);
+t_all	*ra(t_all *strct, t_bench *benchmark);
+t_all	*rb(t_all *strct, t_bench *benchmark);
+t_all	*rr(t_all *strct, t_bench *benchmark);
 
 t_stack	*rev_rotate(t_stack *stack);
-t_all	*rra(t_all *strct);
-t_all	*rrb(t_all *strct);
-t_all	*rrr(t_all *strct);
+t_all	*rra(t_all *strct, t_bench *benchmark);
+t_all	*rrb(t_all *strct, t_bench *benchmark);
+t_all	*rrr(t_all *strct, t_bench *benchmark);
 
 size_t	stack_size(t_stack *stack);
 
@@ -150,7 +159,5 @@ double	compute_disorder(t_stack *stack);
 // void	medium_sort(t_stack **a, t_stack **b);
 // void	complex_sort(t_stack **a, t_stack **b);
 // void	adaptive_sort(t_stack **a, t_stack **b);
-void	sort_short(t_all *stacks);
-void	sort_medium(t_all *stacks);
 
 #endif
