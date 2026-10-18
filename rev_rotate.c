@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:33:01 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:33:46 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 04:38:29 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,24 +32,24 @@ t_stack	*rev_rotate(t_stack *stack)
 	return (stack);
 }
 
-t_all	*rra(t_all *strct)
+t_all	*rra(t_all *strct, t_bench *benchmark)
 {
 	strct->A = rev_rotate(strct->A);
-	printf("rra\n");
+	ft_putendl_fd("rra", 1, 1);
 	return (strct);
 }
 
-t_all	*rrb(t_all *strct)
+t_all	*rrb(t_all *strct, t_bench *benchmark)
 {
 	strct->B = rev_rotate(strct->B);
-	printf("rrb\n");
+	ft_putendl_fd("rrb", 1, 1);
 	return (strct);
 }
 
-t_all	*rrr(t_all *strct)
+t_all	*rrr(t_all *strct, t_bench *benchmark)
 {
 	strct->A = rev_rotate(strct->A);
 	strct->B = rev_rotate(strct->B);
-	printf("rrr\n");
+	ft_putendl_fd("rrr", 1, 1);
 	return (strct);
 }

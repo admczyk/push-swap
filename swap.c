@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 23:09:45 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 04:39:10 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,19 +28,19 @@ void	swap(t_stack *stack)
 	}
 }
 
-void	sa(t_all *stacks)
+void	sa(t_all *stacks, t_bench *benchmark)
 {
 	swap(stacks->A);
 	ft_putendl_fd("sa", 1, 1);
 }
 
-void	sb(t_all *stacks)
+void	sb(t_all *stacks, t_bench *benchmark)
 {
 	swap(stacks->B);
 	ft_putendl_fd("sb", 1, 1);
 }
 
-void	ss(t_all *stacks)
+void	ss(t_all *stacks, t_bench *benchmark)
 {
 	swap(stacks->A);
 	swap(stacks->B);
