@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 01:51:17 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:23:41 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 04:54:13 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void init_config(t_config *config)
     config->idx = 1;
 }
 
-t_config *create_config(argv)
+t_config *create_config(char **argv)
 {
     t_config *config;
     int err;

@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:43:40 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 04:51:48 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void complex_radix(t_all *stacks, t_bench *benchmark)
     int j;
 
     if (!stacks || !stacks->A || !benchmark)
-        return (NULL);
+        return ;
 
     size = 0;
     max_bit_size = 0;
@@ -173,7 +173,7 @@ void complex(t_all *stacks, t_bench *benchmark)
 
     stacks = replace_nums(stacks, norm);
 
-    benchmark = complex_radix(stacks, benchmark);
+    complex_radix(stacks, benchmark);
 
     free(num);
     free(norm);

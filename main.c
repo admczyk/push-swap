@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:40:39 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:25:38 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 05:00:14 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int main(int argc, char **argv)
         return (1);
     }
 
-    choose_algorithm(config, stacks, benchmark);
+    choose_algorithm(stacks, config, benchmark);
 
     if (config->benchmark_flag == 1)
         display_benchmark(benchmark);

@@ -6,11 +6,11 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 01:55:42 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:23:20 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 05:07:13 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.ch"
+#include "push_swap.h"
 
 int check_input(int argc, char **argv, t_config *config)
 {
@@ -35,7 +35,7 @@ int check_input(int argc, char **argv, t_config *config)
     i = 0;
     while (i < config->count)
     {
-        config->numbers[i] = (int)check_numb(result[i]);
+        config->numbers[i] = (int)ft_atoi(result[i]);
         i++;
     }
 

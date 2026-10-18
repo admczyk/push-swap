@@ -14,6 +14,14 @@ SRC = check_duplicates.c\
 	  ft_itoa.c \
 	  ft_isdigit.c \
 	  ft_strcmp.c \
+	  check_input.c \
+	  create_benchmark.c \
+	  choose_algorithm.c \
+	  create_config.c \
+	  display_benchmark.c \
+	  stacks_manipulation.c \
+	  sort_short.c \
+	  sort_medium.c \
 	  main.c \
 	  medium_sort.c \
 	  parse_args.c \
