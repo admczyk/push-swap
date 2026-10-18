@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/17 19:52:22 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 23:09:27 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,8 +113,8 @@ int *normalized_nums(t_all *stacks, int *sorted_nums, int size);
 int *normalization_sort(t_all *stacks, int size);
 
 
-void	simple_sort(t_all *stacks);
-void    medium_sort(t_all *stacks);
+t_bench	*simple_sort(t_all *stacks, t_bench *benchmark);
+t_bench	*medium_sort(t_all *stacks, t_bench *benchmark);
 // ---------------------------------
 
 
@@ -125,10 +125,10 @@ int		check_duplicates(char **result, int count);
 t_all *pa(t_all *strct);
 t_all *pb(t_all *strct);
 
-void	swap(t_stack **stack);
-void	sa(t_stack **stack_A);
-void	sb(t_stack **stack_B);
-void	ss(t_stack **stack_A, t_stack **stack_B);
+void	swap(t_stack *stack);
+void	sa(t_all *stacks);
+void	sb(t_all *stacks);
+void	ss(t_all *stacks);
 
 t_stack *rotate(t_stack *stack);
 t_all *ra(t_all *strct);

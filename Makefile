@@ -3,7 +3,7 @@ NAME = push_swap
 SRC = push.c swap.c rotate.c rev_rotate.c \
 		parse_args.c check_duplicates.c disorder_metric.c \
 		stack.c \
-		complex_algorithm.c simple.c medium.c \
+		complex_algorithm.c simple_sort.c medium_sort.c \
 		ft_split.c ft_strdup.c ft_substr.c ft_strlen.c ft_memcpy.c ft_putend_fd.c ft_atoi.c ft_isdigit.c ft_dtoa.c ft_itoa.c \
 		main.c 
 
