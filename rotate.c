@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:37:22 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 04:47:51 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ t_all	*ra(t_all *strct, t_bench *benchmark)
 {
 	strct->A = rotate(strct->A);
 	ft_putendl_fd("ra", 1, 1);
+    benchmark->rotate[0]++;
+    benchmark->total++;
 	return (strct);
 }
 
@@ -38,6 +40,8 @@ t_all	*rb(t_all *strct, t_bench *benchmark)
 {
 	strct->B = rotate(strct->B);
 	ft_putendl_fd("rb", 1, 1);
+    benchmark->rotate[1]++;
+    benchmark->total++;
 	return (strct);
 }
 
@@ -46,5 +50,7 @@ t_all	*rr(t_all *strct, t_bench *benchmark)
 	strct->A = rotate(strct->A);
 	strct->B = rotate(strct->B);
 	ft_putendl_fd("rr", 1, 1);
+    benchmark->rotate[2]++;
+    benchmark->total++;
 	return (strct);
 }
