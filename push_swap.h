@@ -149,5 +149,7 @@ double	compute_disorder(t_stack *stack);
 // void	medium_sort(t_stack **a, t_stack **b);
 // void	complex_sort(t_stack **a, t_stack **b);
 // void	adaptive_sort(t_stack **a, t_stack **b);
+void	sort_short(t_all *stacks);
+void	sort_medium(t_all *stacks);
 
 #endif
