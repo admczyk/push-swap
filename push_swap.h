@@ -79,7 +79,7 @@ int main(int argc, char **argv);
 int	check_duplicates(char **result, int count);
 long	check_numb(const char *nptr);
 void	free_tab(char **tab, size_t i);
-int		ft_atoi(const char *str);
+long	ft_atoi(const char *nptr);
 int		ft_isdigit(int c);
 
 char	**ft_split(char const *s, char c);
