@@ -9,6 +9,11 @@ SRC = check_duplicates.c\
 	  ft_strdup.c \
 	  ft_strlen.c \
 	  ft_substr.c \
+	  ft_atoi.c \
+	  ft_dtoa.c \
+	  ft_itoa.c \
+	  ft_isdigit.c \
+	  ft_strcmp.c \
 	  main.c \
 	  medium_sort.c \
 	  parse_args.c \
@@ -18,7 +23,7 @@ SRC = check_duplicates.c\
 	  simple_sort.c \
 	  stack_size.c \
 	  stack.c \
-	  swap.c
+	  swap.c \
 
 OBJ = ${SRC:.c=.o}
 
