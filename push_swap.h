@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/18 01:36:47 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/18 02:11:36 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,12 @@ typedef struct s_config {
 typedef struct s_bench {
     double disorder;
     char *strategy;
+    char *o_not;
     long total;
-    long *push;
-    long *swap;
-    long *rotate;
-    long *rev_rotate;
+    long push[2];
+    long swap[3];
+    long rotate[3];
+    long rev_rotate[3];
 }                   t_bench;
 // typedef struct s_bench {
 //     double disorder;
