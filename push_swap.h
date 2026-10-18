@@ -102,7 +102,7 @@ char *long_to_str(long num, char *str, int *i);
 int get_len(long n);
 
 char	*ft_itoa(int n);
-int	size_int(int n);
+int		size_int(int n);
 
 char	**prepare_args(int argc, char **argv);
 char	**parse_args(int argc, char **argv);
