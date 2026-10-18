@@ -1,24 +1,29 @@
 #include "push_swap.h"
 
-int	ft_atoi(const char *str)
+long	ft_atoi(const char *nptr)
 {
-	int	sum;
-	int	sign;
+	long	c;
+	int		z;
 
-	sum = 0;
-	sign = 1;
-	while (*str && ((*str >= 9 && *str <= 13) || *str == ' '))
-		str++;
-	if (*str == '-' || *str == '+')
+	z = 1;
+	c = 0;
+	while (*nptr == ' ' || (*nptr >= 9 && *nptr <= 13))
+		nptr++;
+	if (*nptr == '-')
 	{
-		if (*str == '-')
-			sign *= -1;
-		str++;
+		z = -1;
+		nptr++;
 	}
-	while (ft_isdigit(*str))
+	else if (*nptr == '+')
+		nptr++;
+	while ((*nptr >= '0' && *nptr <= '9'))
 	{
-		sum = (sum * 10) + ((*str - '0') * sign);
-		str++;
+		if (c > (2147483647 - (*nptr - '0')) / 10 && z == 1)
+			return (2147483649);
+		if (c > (2147483648 - (*nptr - '0')) / 10 && z == -1)
+			return (2147483649);
+		c = c * 10 + (*nptr - '0');
+		nptr++;
 	}
-	return (sum);
+	return (c * z);
 }

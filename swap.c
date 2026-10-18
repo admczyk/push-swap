@@ -6,21 +6,21 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 03:48:28 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 23:09:45 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_stack **stack)
+void	swap(t_stack *stack)
 {
 	int		temp;
 	t_stack	*current_node;
 	t_stack	*next_node;
 
-	if (stack_size(*stack) > 1)
+	if (stack_size(stack) > 1)
 	{
-		current_node = *stack;
+		current_node = stack;
 		next_node = current_node->next;
 		temp = current_node->num;
 		current_node->num = next_node->num;
@@ -28,21 +28,21 @@ void	swap(t_stack **stack)
 	}
 }
 
-void	sa(t_stack **stack_A)
+void	sa(t_all *stacks)
 {
-	swap(stack_A);
-	printf("sa\n");
+	swap(stacks->A);
+	ft_putendl_fd("sa", 1, 1);
 }
 
-void	sb(t_stack **stack_B)
+void	sb(t_all *stacks)
 {
-	swap(stack_B);
-	printf("sb\n");
+	swap(stacks->B);
+	ft_putendl_fd("sb", 1, 1);
 }
 
-void	ss(t_stack **stack_A, t_stack **stack_B)
+void	ss(t_all *stacks)
 {
-	swap(stack_A);
-	swap(stack_B);
-	printf("ss\n");
+	swap(stacks->A);
+	swap(stacks->B);
+	ft_putendl_fd("ss", 1, 1);
 }

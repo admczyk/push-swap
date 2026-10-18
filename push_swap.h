@@ -80,7 +80,7 @@ int main(int argc, char **argv);
 int	check_duplicates(char **result, int count);
 long	check_numb(const char *nptr);
 void	free_tab(char **tab, size_t i);
-int		ft_atoi(const char *str);
+long	ft_atoi(const char *nptr);
 int		ft_isdigit(int c);
 
 char	**ft_split(char const *s, char c);
@@ -103,7 +103,7 @@ char *long_to_str(long num, char *str, int *i);
 int get_len(long n);
 
 char	*ft_itoa(int n);
-int	size_int(int n);
+int		size_int(int n);
 
 char	**prepare_args(int argc, char **argv);
 char	**parse_args(int argc, char **argv);
@@ -150,5 +150,7 @@ double	compute_disorder(t_stack *stack);
 // void	medium_sort(t_stack **a, t_stack **b);
 // void	complex_sort(t_stack **a, t_stack **b);
 // void	adaptive_sort(t_stack **a, t_stack **b);
+void	sort_short(t_all *stacks);
+void	sort_medium(t_all *stacks);
 
 #endif
