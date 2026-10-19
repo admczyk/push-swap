@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
 static int	get_rank(t_stack *node, t_stack *stack)
 {
