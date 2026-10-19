@@ -33,7 +33,7 @@ void	sa(t_all *stacks, t_bench *benchmark)
 	swap(stacks->A);
 	ft_putendl_fd("sa", 1, 1);
 	benchmark->swap[0]++;
-    benchmark->total++;
+	benchmark->total++;
 }
 
 void	sb(t_all *stacks, t_bench *benchmark)
@@ -41,7 +41,7 @@ void	sb(t_all *stacks, t_bench *benchmark)
 	swap(stacks->B);
 	ft_putendl_fd("sb", 1, 1);
 	benchmark->swap[1]++;
-    benchmark->total++;
+	benchmark->total++;
 }
 
 void	ss(t_all *stacks, t_bench *benchmark)
@@ -50,5 +50,5 @@ void	ss(t_all *stacks, t_bench *benchmark)
 	swap(stacks->B);
 	ft_putendl_fd("ss", 1, 1);
 	benchmark->swap[2]++;
-    benchmark->total++;
+	benchmark->total++;
 }

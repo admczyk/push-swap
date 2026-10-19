@@ -23,8 +23,8 @@ t_all	*pa(t_all *stacks, t_bench *benchmark)
 	temp->next = stacks->A;
 	stacks->A = temp;
 	ft_putendl_fd("pa", 1, 1);
-    benchmark->push[0]++;
-    benchmark->total++;
+	benchmark->push[0]++;
+	benchmark->total++;
 	return (stacks);
 }
 
@@ -39,7 +39,7 @@ t_all	*pb(t_all *stacks, t_bench *benchmark)
 	temp->next = stacks->B;
 	stacks->B = temp;
 	ft_putendl_fd("pb", 1, 1);
-    benchmark->push[1]++;
-    benchmark->total++;
+	benchmark->push[1]++;
+	benchmark->total++;
 	return (stacks);
 }

@@ -31,8 +31,8 @@ t_all	*ra(t_all *strct, t_bench *benchmark)
 {
 	strct->A = rotate(strct->A);
 	ft_putendl_fd("ra", 1, 1);
-    benchmark->rotate[0]++;
-    benchmark->total++;
+	benchmark->rotate[0]++;
+	benchmark->total++;
 	return (strct);
 }
 
@@ -40,8 +40,8 @@ t_all	*rb(t_all *strct, t_bench *benchmark)
 {
 	strct->B = rotate(strct->B);
 	ft_putendl_fd("rb", 1, 1);
-    benchmark->rotate[1]++;
-    benchmark->total++;
+	benchmark->rotate[1]++;
+	benchmark->total++;
 	return (strct);
 }
 
@@ -50,7 +50,7 @@ t_all	*rr(t_all *strct, t_bench *benchmark)
 	strct->A = rotate(strct->A);
 	strct->B = rotate(strct->B);
 	ft_putendl_fd("rr", 1, 1);
-    benchmark->rotate[2]++;
-    benchmark->total++;
+	benchmark->rotate[2]++;
+	benchmark->total++;
 	return (strct);
 }

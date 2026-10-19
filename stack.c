@@ -24,7 +24,7 @@ t_stack	*create_new_node(int num)
 	return (node);
 }
 
-t_stack *last_node(t_stack *stack)
+t_stack	*last_node(t_stack *stack)
 {
 	while (stack->next != NULL)
 		stack = stack->next;
@@ -48,42 +48,40 @@ void	add_node_back(t_stack **stack, t_stack *new)
 	}
 }
 
-void add_node_front(t_stack **stack, t_stack *node)
+void	add_node_front(t_stack **stack, t_stack *node)
 {
-        node->next = *stack;
-        *stack = node;
+	node->next = *stack;
+	*stack = node;
 }
 
-void free_node(t_stack *stack)
+void	free_node(t_stack *stack)
 {
 	free(stack);
 }
 
-
-void print_stack(t_stack **stack)
+void	print_stack(t_stack **stack)
 {
 	t_stack	*current;
 
-    if (stack == NULL)
-        printf("| NULL |\n");
-    current = *stack;
-    while(current != NULL)
-    {
-        printf("| %d |\n", current->num);
-        current = current->next;
-    }
-
+	if (stack == NULL)
+		printf("| NULL |\n");
+	current = *stack;
+	while (current != NULL)
+	{
+		printf("| %d |\n", current->num);
+		current = current->next;
+	}
 }
 
 size_t	stack_size(t_stack *stack)
 {
-    size_t size;
+	size_t	size;
 
-    size = 0;
-    while(stack != NULL)
-    {
-        size++;
-        stack = stack->next;
-    }
-    return (size);
+	size = 0;
+	while (stack != NULL)
+	{
+		size++;
+		stack = stack->next;
+	}
+	return (size);
 }

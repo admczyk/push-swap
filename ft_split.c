@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/17 16:46:56 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/17 16:47:49 by kadamczy         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	count_words(char const *s, char c)
@@ -23,8 +35,9 @@ static int	count_words(char const *s, char c)
 	return (count);
 }
 
-static int word_len(char const *s, char c) {
-	int i;
+static int	word_len(char const *s, char c)
+{
+	int	i;
 
 	i = 0;
 	while (s[i] && s[i] != c)

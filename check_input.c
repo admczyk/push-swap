@@ -12,34 +12,29 @@
 
 #include "push_swap.h"
 
-int check_input(int argc, char **argv, t_config *config)
+int	check_input(int argc, char **argv, t_config *config)
 {
-    char **result;
-    int i;
-    
-    result = parse_args(argc, argv);
-    if (!result)
-        return (1);
+	char	**result;
+	int		i;
 
-    config->count = 0;
-    while (result[config->count])
-        config->count += 1;
-
-    config->numbers = malloc(sizeof(int) * config->count);
-    if (!config->numbers)
-    {
-        free_tab(result, config->count);
-        return (1);
-    }
-
-    i = 0;
-    while (i < config->count)
-    {
-        config->numbers[i] = (int)ft_atoi(result[i]);
-        i++;
-    }
-
-    free_tab(result, config->count);
-    
-    return (0);
+	result = parse_args(argc, argv);
+	if (!result)
+		return (1);
+	config->count = 0;
+	while (result[config->count])
+		config->count += 1;
+	config->numbers = malloc(sizeof(int) * config->count);
+	if (!config->numbers)
+	{
+		free_tab(result, config->count);
+		return (1);
+	}
+	i = 0;
+	while (i < config->count)
+	{
+		config->numbers[i] = (int)ft_atoi(result[i]);
+		i++;
+	}
+	free_tab(result, config->count);
+	return (0);
 }

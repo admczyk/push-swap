@@ -10,30 +10,28 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "push_swap.h"
+#include "push_swap.h"
 
-t_all *create_stacks(t_config *config)
+t_all	*create_stacks(t_config *config)
 {
-    t_all *stacks;
-    t_stack *new_node;
-    int i;
-    
-    stacks = malloc(sizeof(t_all));
-    if (stacks == NULL)
-        return (NULL);
+	t_all	*stacks;
+	t_stack	*new_node;
+	int		i;
 
-    stacks->A = NULL;
-    stacks->B = NULL;
-    stacks->next = NULL;
-
-    i = 0;
-    while (i < config->count)
-    {
-        new_node = create_new_node(config->numbers[i]);
-        // if (new_node == NULL)
-        //     free_stacks(stacks);
-        add_node_back(&stacks->A, new_node);
-        i++;
-    }
-    return (stacks);
+	stacks = malloc(sizeof(t_all));
+	if (stacks == NULL)
+		return (NULL);
+	stacks->A = NULL;
+	stacks->B = NULL;
+	stacks->next = NULL;
+	i = 0;
+	while (i < config->count)
+	{
+		new_node = create_new_node(config->numbers[i]);
+		// if (new_node == NULL)
+		//     free_stacks(stacks);
+		add_node_back(&stacks->A, new_node);
+		i++;
+	}
+	return (stacks);
 }
