@@ -25,16 +25,16 @@ static int	count_h(t_stack *current)
 	return (count_h);
 }
 
-static void	come_back(t_all *strct, int count)
+static void	come_back(t_all *stacks, int count, t_bench *benchmark)
 {
 	while (count != 0)
 	{
-		pa(strct);
+		pa(stacks, benchmark);
 		count--;
 	}
 }
 
-void	simple_sort(t_all *strct)
+void	simple_sort(t_all *stacks, t_bench *benchmark)
 {
 	int		count;
 	t_stack	*current;
@@ -42,7 +42,7 @@ void	simple_sort(t_all *strct)
 	int		j;
 
 	i = 0;
-	current = strct->A;
+	current = stacks->A;
 	count = count_h(current);
 	if (count < 2)
 		return ;
@@ -51,13 +51,13 @@ void	simple_sort(t_all *strct)
 		j = 0;
 		while (j < count - i - 1)
 		{
-			if (strct->A->num < strct->A->next->num)
-				sa(strct);
-			ra(strct);
+			if (stacks->A->num < stacks->A->next->num)
+				sa(stacks, benchmark);
+			ra(stacks, benchmark);
 			j++;
 		}
-		pb(strct);
+		pb(stacks, benchmark);
 		i++;
 	}
-	come_back (strct, count);
+	come_back (stacks, count, benchmark);
 }

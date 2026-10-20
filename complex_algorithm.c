@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:51:48 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:03:41 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,13 +51,13 @@ void	complex_radix(t_all *stacks, t_bench *benchmark)
 			if (!stacks->A)
 				break ;
 			if (((stacks->A->num >> i) & 1) == 0)
-				stacks = pb(stacks, benchmark);
+				pb(stacks, benchmark);
 			else
-				stacks = ra(stacks, benchmark);
+				ra(stacks, benchmark);
 			j++;
 		}
 		while (stack_size(stacks->B) > 0)
-			stacks = pa(stacks, benchmark);
+			pa(stacks, benchmark);
 		i++;
 	}
 }

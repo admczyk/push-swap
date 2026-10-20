@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 17:32:59 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/20 03:01:02 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:14:20 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	pa(t_all *stacks, t_bench *benchmark)
 	t_stack	*temp;
 
 	if (stacks->B == NULL)
-		return (stacks);
+		return ;
 	temp = stacks->B;
 	stacks->B = stacks->B->next;
 	temp->next = stacks->A;
@@ -32,7 +32,7 @@ void	pb(t_all *stacks, t_bench *benchmark)
 	t_stack	*temp;
 
 	if (stacks->A == NULL)
-		return (stacks);
+		return ;
 	temp = stacks->A;
 	stacks->A = stacks->A->next;
 	temp->next = stacks->B;

@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/18 05:25:07 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:56:39 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,12 @@ static void	bring_min_to_top(t_all *stacks, int size, t_bench *benchmark)
 	if (position <= size / 2)
 	{
 		while (position-- > 0)
-			stacks = ra(stacks, benchmark);
+			ra(stacks, benchmark);
 	}
 	else
 	{
 		while (position++ < size)
-			stacks = rra(stacks, benchmark);
+			rra(stacks, benchmark);
 	}
 }
 
@@ -59,10 +59,10 @@ void	sort_medium(t_all *stacks, t_bench *benchmark)
 	while (size > 3)
 	{
 		bring_min_to_top(stacks, size, benchmark);
-		stacks = pb(stacks, benchmark);
+		pb(stacks, benchmark);
 		size--;
 	}
 	sort_short(stacks, benchmark);
 	while (stacks->B != NULL)
-		stacks = pa(stacks, benchmark);
+		pa(stacks, benchmark);
 }

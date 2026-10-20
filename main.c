@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:40:39 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 05:00:14 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:55:24 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,10 @@ int main(int argc, char **argv)
 
     config = create_config(argv);
     if (config == NULL)
+    {
+        ft_putendl_fd("Error", 2, 1);
         return (1);
+    }
 
     if (!config || argc - config->idx < 1)
     {

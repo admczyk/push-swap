@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/18 05:16:16 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:37:20 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,15 +26,15 @@ void	sort_short(t_all *stacks, t_bench *benchmark)
 	else if (a > b && b > c)
 	{
 		sa(stacks, benchmark);
-		stacks = rra(stacks, benchmark);
+		rra(stacks, benchmark);
 	}
 	else if (a > b && a > c)
-		stacks = ra(stacks, benchmark);
+		ra(stacks, benchmark);
 	else if (a < b && a > c)
-		stacks = rra(stacks, benchmark);
+		rra(stacks, benchmark);
 	else if (b > c)
 	{
 		sa(stacks, benchmark);
-		stacks = ra(stacks, benchmark);
+		ra(stacks, benchmark);
 	}
 }

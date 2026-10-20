@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/18 05:23:29 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:14:19 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,31 +133,26 @@ void	sort_medium(t_all *stacks, t_bench *benchmark);
 char	**parse_args(int argc, char **argv);
 int		check_duplicates(char **result, int count);
 
-t_all	*pa(t_all *strct, t_bench *benchmark);
-t_all	*pb(t_all *strct, t_bench *benchmark);
+void	pa(t_all *strct, t_bench *benchmark);
+void	pb(t_all *strct, t_bench *benchmark);
 
 void	swap(t_stack *stack);
 void	sa(t_all *stacks, t_bench *benchmark);
 void	sb(t_all *stacks, t_bench *benchmark);
 void	ss(t_all *stacks, t_bench *benchmark);
 
-t_stack*rotate(t_stack *stack);
-t_all	*ra(t_all *strct, t_bench *benchmark);
-t_all	*rb(t_all *strct, t_bench *benchmark);
-t_all	*rr(t_all *strct, t_bench *benchmark);
+t_stack *rotate(t_stack *stack);
+void	ra(t_all *strct, t_bench *benchmark);
+void	rb(t_all *strct, t_bench *benchmark);
+void	rr(t_all *strct, t_bench *benchmark);
 
 t_stack	*rev_rotate(t_stack *stack);
-t_all	*rra(t_all *strct, t_bench *benchmark);
-t_all	*rrb(t_all *strct, t_bench *benchmark);
-t_all	*rrr(t_all *strct, t_bench *benchmark);
+void	rra(t_all *strct, t_bench *benchmark);
+void	rrb(t_all *strct, t_bench *benchmark);
+void	rrr(t_all *strct, t_bench *benchmark);
 
 size_t	stack_size(t_stack *stack);
 
 double	compute_disorder(t_stack *stack);
-
-// void	simple_sort(t_stack **a);
-// void	medium_sort(t_stack **a, t_stack **b);
-// void	complex_sort(t_stack **a, t_stack **b);
-// void	adaptive_sort(t_stack **a, t_stack **b);
 
 #endif
