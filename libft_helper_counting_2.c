@@ -1,16 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   libft_helper_counting_2.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 16:46:56 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 16:47:49 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/17 16:47:49 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <unistd.h>
 
 int	size_int(int n)
 {
@@ -55,4 +56,25 @@ char	*ft_itoa(int n)
 		num /= 10;
 	}
 	return (result);
+}
+
+int	ft_isdigit(int c)
+{
+	return (c >= '0' && c <= '9');
+}
+
+void	ft_putendl_fd(char *s, int fd, int nxt)
+{
+	int	i;
+
+	if (s == NULL)
+		return ;
+	i = 0;
+	while (s[i])
+	{
+		write(fd, &s[i], 1);
+		i++;
+	}
+	if (nxt == 1)
+		write(fd, &"\n", 1);
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_medium.c                                      :+:      :+:    :+:   */
+/*   sort_little.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 03:56:39 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:56:39 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,38 @@ static void	bring_min_to_top(t_all *stacks, int size, t_bench *benchmark)
 	}
 }
 
-void	sort_medium(t_all *stacks, t_bench *benchmark)
+void	sort_three(t_all *stacks, t_bench *benchmark)
+{
+	int	a;
+	int	b;
+	int	c;
+
+	a = stacks->A->num;
+	b = stacks->A->next->num;
+	c = stacks->A->next->next->num;
+	if (a > b && b < c && a < c)
+		sa(stacks, benchmark);
+	else if (a > b && b > c)
+	{
+		sa(stacks, benchmark);
+		rra(stacks, benchmark);
+	}
+	else if (a > b && a > c)
+		ra(stacks, benchmark);
+	else if (a < b && a > c)
+		rra(stacks, benchmark);
+	else if (b > c)
+	{
+		sa(stacks, benchmark);
+		ra(stacks, benchmark);
+	}
+}
+
+void	sort_five(t_all *stacks, t_bench *benchmark)
 {
 	int	size;
 
-	size = stack_size(stacks->A);
+	size = stack_three(stacks->A);
 	while (size > 3)
 	{
 		bring_min_to_top(stacks, size, benchmark);

@@ -1,37 +1,28 @@
 NAME = push_swap
 
-SRC = check_duplicates.c\
-	  complex_algorithm.c \
-	  disorder_metric.c \
-	  ft_memcpy.c \
-	  ft_putend_fd.c \
-	  ft_split.c \
-	  ft_strdup.c \
-	  ft_strlen.c \
-	  ft_substr.c \
-	  ft_atoi.c \
-	  ft_dtoa.c \
-	  ft_itoa.c \
-	  ft_isdigit.c \
-	  ft_strcmp.c \
-	  check_input.c \
-	  create_benchmark.c \
-	  choose_algorithm.c \
-	  create_config.c \
-	  display_benchmark.c \
-	  stacks_manipulation.c \
-	  sort_short.c \
-	  sort_medium.c \
-	  main.c \
-	  medium_sort.c \
-	  parse_args.c \
-	  push.c \
-	  rev_rotate.c \
-	  rotate.c \
-	  simple_sort.c \
-	  stack_size.c \
-	  stack.c \
-	  swap.c \
+SRC = choose_algorithm.c \
+		complex_algorithm.c \
+		complex_algorithm_2.c \
+		create_benchmark.c \
+		create_config.c \
+		disorder_metric.c \
+		display_benchmark.c \
+		ft_split.c \
+		functions_checker.c \
+		libft_helper.c \
+		libft_helper_counting.c \
+		libft_helper_counting_2.c \
+		medium_sort.c \
+		parse_args.c \
+		push.c \
+		rev_rotate.c \
+		rotate.c \
+		simple_sort.c \
+		sort_little.c \
+		stack_manipulation.c \
+		stack_manipulation_2.c \
+		swap.c \
+		main.c
 
 OBJ = ${SRC:.c=.o}
 
