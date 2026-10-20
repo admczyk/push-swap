@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 03:14:19 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:34:27 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,8 +124,8 @@ void display_benchmark(t_bench *benchmark);
 
 t_all *create_stacks(t_config *config);
 
-void	sort_short(t_all *stacks, t_bench *benchmark);
-void	sort_medium(t_all *stacks, t_bench *benchmark);
+void	sort_three(t_all *stacks, t_bench *benchmark);
+void	sort_five(t_all *stacks, t_bench *benchmark);
 // ---------------------------------
 
 

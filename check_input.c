@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 01:55:42 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/20 03:47:33 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:36:04 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	check_input(int argc, char **argv, t_config *config)
 	int		i;
 
 	result = parse_args(argc, argv);
-	if (result == NULL)
+	if (!result)
 		return (1);
 	config->count = 0;
 	while (result[config->count])

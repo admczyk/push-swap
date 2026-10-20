@@ -20,8 +20,8 @@ SRC = check_duplicates.c\
 	  create_config.c \
 	  display_benchmark.c \
 	  stacks_manipulation.c \
-	  sort_short.c \
-	  sort_medium.c \
+	  sort_three.c \
+	  sort_five.c \
 	  main.c \
 	  medium_sort.c \
 	  parse_args.c \
