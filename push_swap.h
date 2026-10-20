@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 06:34:27 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:53:57 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,11 +81,7 @@ void	print_stack(t_stack **stack);
 size_t	stack_size(t_stack *stack);
 
 char *ft_dtoa(double n, int precision);
-char *long_to_str(long num, char *str, int *i);
-int get_len(long n);
-
 char	*ft_itoa(int n);
-int		size_int(int n);
 
 char	**prepare_args(int argc, char **argv);
 char	**parse_args(int argc, char **argv);

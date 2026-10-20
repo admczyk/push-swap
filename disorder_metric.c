@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/16 21:32:25 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:54:08 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,5 @@ double	compute_disorder(t_stack *stack)
 		}
 		current = current->next;
 	}
-	/*
-		Do usunięcia pod koniec, na razie zostawiam w razie jakby
-		coś miało się popsuć jakimś cudem :)
-	*/
-	// printf("Total pairs: %.0f\n", total_pairs);
-	// printf("Mistakes: %.0f\n", mistakes);
 	return (mistakes / total_pairs);
 }

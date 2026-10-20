@@ -1,25 +1,19 @@
 NAME = push_swap
 
-SRC = check_duplicates.c\
+SRC = check_duplicates.c \
 	  complex_algorithm.c \
 	  disorder_metric.c \
-	  ft_memcpy.c \
 	  ft_putend_fd.c \
 	  ft_split.c \
-	  ft_strdup.c \
-	  ft_strlen.c \
-	  ft_substr.c \
-	  ft_atoi.c \
-	  ft_dtoa.c \
-	  ft_itoa.c \
+	  ft_str_utils.c \
+	  ft_num_conv.c \
 	  ft_isdigit.c \
-	  ft_strcmp.c \
 	  check_input.c \
 	  create_benchmark.c \
 	  choose_algorithm.c \
 	  create_config.c \
 	  display_benchmark.c \
-	  stacks_manipulation.c \
+	  create_stacks.c \
 	  sort_three.c \
 	  sort_five.c \
 	  main.c \
@@ -29,8 +23,7 @@ SRC = check_duplicates.c\
 	  rev_rotate.c \
 	  rotate.c \
 	  simple_sort.c \
-	  stack_size.c \
-	  stack.c \
+	  stack_utils.c \
 	  swap.c \
 
 OBJ = ${SRC:.c=.o}
