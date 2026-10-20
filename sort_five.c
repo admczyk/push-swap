@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_medium.c                                      :+:      :+:    :+:   */
+/*   sort_five.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 03:56:39 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:32:51 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static void	bring_min_to_top(t_all *stacks, int size, t_bench *benchmark)
 	}
 }
 
-void	sort_medium(t_all *stacks, t_bench *benchmark)
+void	sort_five(t_all *stacks, t_bench *benchmark)
 {
 	int	size;
 
@@ -62,7 +62,7 @@ void	sort_medium(t_all *stacks, t_bench *benchmark)
 		pb(stacks, benchmark);
 		size--;
 	}
-	sort_short(stacks, benchmark);
+	sort_three(stacks, benchmark);
 	while (stacks->B != NULL)
 		pa(stacks, benchmark);
 }
