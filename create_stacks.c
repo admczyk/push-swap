@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stacks_manipulation.c                              :+:      :+:    :+:   */
+/*   create_stacks.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 01:57:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/18 04:23:57 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:28:16 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ t_all	*create_stacks(t_config *config)
 	while (i < config->count)
 	{
 		new_node = create_new_node(config->numbers[i]);
-		// if (new_node == NULL)
-		//     free_stacks(stacks);
+		if (new_node == NULL)
+		    free(stacks);
 		add_node_back(&stacks->A, new_node);
 		i++;
 	}

@@ -5,8 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+<<<<<<< HEAD:functions_checker.c
 /*   Created: 2026/08/28 23:50:41 by mirychel          #+#    #+#             */
 /*   Updated: 2026/10/20 23:52:17 by mirychel         ###   ########.fr       */
+=======
+/*   Created: 2026/10/18 01:55:42 by kadamczy          #+#    #+#             */
+/*   Updated: 2026/10/20 03:36:04 by kadamczy         ###   ########.fr       */
+>>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c:check_input.c
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +54,7 @@ int	check_input(int argc, char **argv, t_config *config)
 	int		i;
 
 	result = parse_args(argc, argv);
-	if (result == NULL)
+	if (!result)
 		return (1);
 	config->count = 0;
 	while (result[config->count])

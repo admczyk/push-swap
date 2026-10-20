@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 03:46:54 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 03:36:39 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,19 +82,19 @@ char	**parse_args(int argc, char **argv)
 	{
 		result = ft_split(argv[1], ' ');
 		if (!result)
-			return (NULL);
+			return (0);
 		if (!result[0])
 		{
 			free_tab(result, 0);
-			return (NULL);
+			return (0);
 		}
 	}
 	else
 		result = prepare_args(argc, argv);
 	if (!result)
-		return (NULL);
+		return (0);
 	count = check_result(result);
 	if (count == 0 || check_duplicates(result, count) == 0)
-		return (NULL);
+		return (0);
 	return (result);
 }

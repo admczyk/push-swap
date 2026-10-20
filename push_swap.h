@@ -6,7 +6,7 @@
 /*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 03:14:19 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/20 06:34:27 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,10 +107,52 @@ char		*ft_strdup(const char *str);
 int			ft_strcmp(const char *str1, const char *str2);
 void		*ft_memcpy(void *d, const void *s, size_t len);
 
+<<<<<<< HEAD
 void		free_tab(char **tab, size_t i);
 int			check_result(char **result);
 char		**prepare_args(int argc, char **argv);
 char		**parse_args(int argc, char **argv);
+=======
+void simple_sort(t_all *stacks, t_bench *benchmark);
+void medium_sort(t_all *stacks, t_bench *benchmark);
+
+
+void adaptive_sort(t_all *stacks, t_bench *benchmark);
+void choose_algorithm(t_all *stacks, t_config *config, t_bench *benchmark);
+
+int check_input(int argc, char **argv, t_config *config);
+
+void set_o_notation(t_config *config, t_bench *benchmark);
+void set_strategy(t_config *config, t_bench *benchmark);
+void init_benchmark(t_bench *benchmark);
+t_bench *create_benchmark(t_config *config, t_all *stacks);
+
+int check_algorithm_flag(char *str, t_config *config);
+int check_benchmark_flag(char *str, t_config *config);
+int set_config(char **argv, t_config *config);
+void init_config(t_config *config);
+t_config *create_config(char **argv);
+
+void display_rotate_stats(t_bench *benchmark);
+void display_push_swap_stats(t_bench *benchmark);
+void display_total_ops(t_bench *benchmark);
+void display_disorder_n_strategy(t_bench *benchmark);
+void display_benchmark(t_bench *benchmark);
+
+t_all *create_stacks(t_config *config);
+
+void	sort_three(t_all *stacks, t_bench *benchmark);
+void	sort_five(t_all *stacks, t_bench *benchmark);
+// ---------------------------------
+
+
+
+char	**parse_args(int argc, char **argv);
+int		check_duplicates(char **result, int count);
+
+void	pa(t_all *strct, t_bench *benchmark);
+void	pb(t_all *strct, t_bench *benchmark);
+>>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c
 
 void	pa(t_all *stacks, t_bench *benchmark);
 void	pb(t_all *stacks, t_bench *benchmark);

@@ -1,12 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
+<<<<<<<< HEAD:sort_little.c
 /*   sort_little.c                                      :+:      :+:    :+:   */
+========
+/*   sort_five.c                                        :+:      :+:    :+:   */
+>>>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c:sort_five.c
 /*                                                    +:+ +:+         +:+     */
 /*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
+<<<<<<<< HEAD:sort_little.c
 /*   Updated: 2026/10/20 03:56:39 by mirychel         ###   ########.fr       */
+========
+/*   Updated: 2026/10/20 06:32:51 by kadamczy         ###   ########.fr       */
+>>>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c:sort_five.c
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +59,7 @@ static void	bring_min_to_top(t_all *stacks, int size, t_bench *benchmark)
 	}
 }
 
+<<<<<<<< HEAD:sort_little.c
 void	sort_three(t_all *stacks, t_bench *benchmark)
 {
 	int	a;
@@ -78,6 +87,8 @@ void	sort_three(t_all *stacks, t_bench *benchmark)
 	}
 }
 
+========
+>>>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c:sort_five.c
 void	sort_five(t_all *stacks, t_bench *benchmark)
 {
 	int	size;
@@ -89,7 +100,7 @@ void	sort_five(t_all *stacks, t_bench *benchmark)
 		pb(stacks, benchmark);
 		size--;
 	}
-	sort_short(stacks, benchmark);
+	sort_three(stacks, benchmark);
 	while (stacks->B != NULL)
 		pa(stacks, benchmark);
 }
