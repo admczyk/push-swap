@@ -3,52 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/09/19 13:08:24 by marvin           ###   ########.fr       */
+/*   Updated: 2026/10/21 18:47:45 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <stdlib.h>
+#include "push_swap.h"
 
-static long	check_numb(const char *nptr)
-{
-	long	c;
-	int		z;
-
-	z = 1;
-	c = 0;
-	while (*nptr == ' ' || (*nptr >= 9 && *nptr <= 13))
-		nptr++;
-	if (*nptr == '-')
-	{
-		z = -1;
-		nptr++;
-	}
-	else if (*nptr == '+')
-		nptr++;
-	while ((*nptr >= '0' && *nptr <= '9'))
-	{
-		if (c > (2147483647 - (*nptr - '0')) / 10 && z == 1)
-			return (2147483649);
-		if (c > (2147483648 - (*nptr - '0')) / 10 && z == -1)
-			return (2147483649);
-		c = c * 10 + (*nptr - '0');
-		nptr++;
-	}
-	return (c * z);
-}
-
-static void	free_tab(char **tab, size_t i)
+void	free_tab(char **tab, size_t i)
 {
 	while (i > 0)
 		free(tab[--i]);
 	free(tab);
 }
 
-static	int	check_result(char **result)
+int	check_result(char **result)
 {
 	int	count;
 	int	k;
@@ -66,7 +37,7 @@ static	int	check_result(char **result)
 		}
 		while (ft_isdigit(result[count][k]) == 1)
 			k++;
-		if (result[count][k] != '\0' || check_numb(result[count]) == 2147483649)
+		if (result[count][k] != '\0' || ft_atoi(result[count]) == 2147483649)
 		{
 			free_tab(result, count + 1);
 			return (0);
@@ -76,7 +47,7 @@ static	int	check_result(char **result)
 	return (count);
 }
 
-static	char	**prepare_args(int argc, char **argv)
+char	**prepare_args(int argc, char **argv)
 {
 	int		i;
 	char	**result;

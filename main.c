@@ -3,194 +3,58 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/06 19:40:39 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 04:58:57 by kadamczy         ###   ########.fr       */
+/*   Created: 2026/10/21 17:59:11 by mirychel          #+#    #+#             */
+/*   Updated: 2026/10/21 19:00:35 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
 #include "push_swap.h"
 
-t_config *set_config(char **argv, t_config *config)
+static int	init_confg(int *argc, char ***argv, t_confg **config)
 {
-    config->simple_flag = 0;
-    config->medium_flag = 0;
-    config->complex_flag = 0;
-    config->adaptive_flag = 0;
-    config->idx = 1;
-
-    // zamień na ft_strcmp
-    if (argv[1] == NULL)
-    {
-        config->adaptive_flag = 1;
-        return(config);
-    }
-    
-    if (strcmp(argv[1], "--simple") == 0)
-    {
-        config->simple_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--medium") == 0)
-    {
-        config->medium_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--complex") == 0)
-    {
-        config->complex_flag = 1;
-        config->idx += 1;
-    }
-    else if (strcmp(argv[1], "--adaptive") == 0)
-    {
-        config->adaptive_flag = 1;
-        config->idx += 1;
-    }
-    else
-        config->adaptive_flag = 1;
-
-    return (config);
+	*config = create_config(*argv);
+	if (!*config)
+		return (1);
+	if (*argc - (*config)->idx < 1)
+		return (free(*config), 1);
+	*argc = *argc - (*config)->idx + 1;
+	*argv = *argv + (*config)->idx - 1;
+	return (0);
 }
 
-void adaptive_sort(t_all *stacks)
+static int	init_stacks(t_confg *config, t_all **stacks)
 {
-    double disorder_value;
-
-    disorder_value = compute_disorder(stacks->A);
-
-    if (disorder_value < 0.2)
-    {
-        printf("Simple");
-        simple_sort(stacks);
-    }
-    else if (disorder_value < 0.5)
-    {
-        printf("Medium");
-        medium_sort(stacks);
-    }
-    else
-        complex(stacks);
+	*stacks = create_stacks(config);
+	if (!*stacks)
+		return (1);
+	return (0);
 }
 
-void choose_algorithm(t_config *config, t_all *stacks)
+int	main(int argc, char **argv)
 {
-    if (stacks == NULL || stacks->A == NULL || stack_size(stacks->A) <= 1)
-        return ;
-    
-    if (config->simple_flag == 1)
-        simple_sort(stacks);
-    else if (config->medium_flag == 1)
-        medium_sort(stacks);
-    else if (config->complex_flag == 1)
-        complex(stacks);
-    else if (config->adaptive_flag == 1)
-        adaptive_sort(stacks);
-}
+	t_all		*stacks;
+	t_bench		*benchmark;
+	t_confg		*config;
+	int			err;
 
-t_config *check_input(int argc, char **argv, t_config *config)
-{
-    char **result;
-    int i;
-    
-    result = parse_args(argc, argv);
-    if (result == NULL)
-    {
-        return (NULL);
-    }
-
-    config->count = 0;
-    while (result[config->count])
-        config->count += 1;
-
-    config->numbers = malloc(sizeof(int) * config->count);
-    if (config->numbers == NULL)
-    {
-        free_tab(result, config->count);
-        return (NULL);
-    }
-
-    i = 0;
-    while (i < config->count)
-    {
-        config->numbers[i] = (int)check_numb(result[i]);
-        i++;
-    }
-
-    free_tab(result, config->count);
-    
-    return (config);
-}
-
-t_all *create_stacks(t_config *config)
-{
-    t_all *stacks;
-    int i;
-    
-    stacks = malloc(sizeof(t_all));
-    if (stacks == NULL)
-        return (NULL);
-
-    stacks->A = NULL;
-    stacks->B = NULL;
-    stacks->next = NULL;
-
-    i = 0;
-    while (i < config->count)
-    {
-        add_node_back(&stacks->A, create_new_node(config->numbers[i]));
-        i++;
-    }
-
-    return (stacks);
-}
-
-int main(int argc, char **argv)
-{
-    t_all *stacks;
-    t_config *config;
-
-    if (argc < 2)
-        return (0);
-
-    config = malloc(sizeof(t_config));
-    if (config == NULL)
-        return (1);
-
-    config = set_config(argv, config);
-
-    if (argc - config->idx < 1)
-    {
-        free(config);
-        ft_putendl_fd("Error", 2);
-        return (1);
-    }
-    
-    // DO OGARNIECIA TUTAJ
-    argc = argc - config->idx + 1;
-    argv = argv + config->idx - 1;
-
-    config = check_input(argc, argv, config);
-    if (config == NULL)
-    {
-        free(config);
-        ft_putendl_fd("Error", 2);
-        return (1);
-    }
-
-    stacks = create_stacks(config);
-    if (stacks == NULL)
-    {
-        free(config->numbers);
-        free(config);
-        ft_putendl_fd("Error", 2);
-        return (1);
-    }
-
-    choose_algorithm(config, stacks);
-
-    // TODO: Zwolnienie pamięci stosów i config na koniec programu przed return (0)
-    // ----------------------------------------------------------------------------
-    return (0);
+	if (argc < 2)
+		return (0);
+	err = init_confg(&argc, &argv, &config);
+	if (err)
+		return (ft_putendl_fd("Error", 2, 1), 1);
+	err = check_input(argc, argv, config);
+	if (err)
+		return (free(config), ft_putendl_fd("Error", 2, 1), 1);
+	if (init_stacks(config, &stacks))
+		return (free(config->numbers), free(config),
+			ft_putendl_fd("Error", 2, 1), 1);
+	benchmark = create_benchmark(config, stacks);
+	if (!benchmark)
+		return (free(config), ft_putendl_fd("Error", 2, 1), 1);
+	choose_algorithm(stacks, config, benchmark);
+	if (config->benchmark_flag == 1)
+		display_benchmark(benchmark);
+	return (0);
 }

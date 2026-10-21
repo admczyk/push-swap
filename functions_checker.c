@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_duplicates.c                                 :+:      :+:    :+:   */
+/*   functions_checker.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/09/19 13:08:54 by marvin           ###   ########.fr       */
+/*   Created: 2026/08/28 23:50:41 by mirychel          #+#    #+#             */
+/*   Updated: 2026/10/21 18:39:26 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <stdlib.h>
+#include "push_swap.h"
 
 static void	free_tab(char **tab, size_t i)
 {
@@ -41,4 +40,31 @@ int	check_duplicates(char **result, int count)
 		i++;
 	}
 	return (1);
+}
+
+int	check_input(int argc, char **argv, t_confg *config)
+{
+	char	**result;
+	int		i;
+
+	result = parse_args(argc, argv);
+	if (!result)
+		return (1);
+	config->count = 0;
+	while (result[config->count])
+		config->count += 1;
+	config->numbers = malloc(sizeof(int) * config->count);
+	if (!config->numbers)
+	{
+		free_tab(result, config->count);
+		return (1);
+	}
+	i = 0;
+	while (i < config->count)
+	{
+		config->numbers[i] = (int)ft_atoi(result[i]);
+		i++;
+	}
+	free_tab(result, config->count);
+	return (0);
 }

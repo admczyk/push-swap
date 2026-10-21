@@ -11,111 +11,119 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
-static int	get_rank(t_stack *node, t_stack *stack)
+static int	get_rank(int num, int *sorted, int size)
 {
-	t_stack	*current;
-	int		count;
-	int		rank;
+	int	low;
+	int	high;
+	int	mid;
 
-	current = stack;
-	count = 0;
-	while (current != NULL)
+	low = 0;
+	high = size - 1;
+	while (low <= high)
 	{
-		if (current->num < node->num)
-			count++;
-		current = current->next;
-	}
-	rank = count + 1;
-	return (rank);
-}
-
-static void	first_sort(t_stack **a, t_stack **b, int min_rank, int max_rank)
-{
-	t_stack	*current;
-	int		pushed;
-	int		rank;
-
-	pushed = 0;
-	while (pushed <= max_rank - min_rank)
-	{
-		current = *a;
-		rank = get_rank(current, *a);
-		if (rank >= min_rank && rank <= max_rank)
-		{
-			pb(a, b);
-			pushed++;
-		}
+		mid = low + (high - low) / 2;
+		if (sorted[mid] == num)
+			return (mid);
+		if (sorted[mid] < num)
+			low = mid + 1;
 		else
-			ra(a);
-	}
-}
-
-static int	back_a(t_stack **a, t_stack **b, int size)
-{
-	int		position;
-	int		count_rrb;
-	t_stack	*current;
-
-	current = *b;
-	position = get_position(current, *b, size);
-	count_rrb = size - position;
-	if (position <= size / 2)
-	{
-		while (position-- > 0)
-			rb(b);
-	}
-	else
-	{
-		while (count_rrb-- > 0)
-			rrb(b);
-	}
-	pa(a, b);
-	size--;
-	return (size);
-}
-
-static int	get_position(t_stack *current, t_stack *b, int size)
-{
-	int	position;
-	int	rank;
-
-	position = 0;
-	while (current != NULL)
-	{
-		rank = get_rank(current, b);
-		if (size == rank)
-			return (position);
-		position++;
-		current = current->next;
+			high = mid - 1;
 	}
 	return (-1);
 }
 
-void	medium_sort(t_stack **a, t_stack **b)
+static void	push_chunks(t_all *strct, t_bench *benchmark,
+		int *sorted, int size)
 {
-	int		size;
-	int		bucket_size;
-	int		min_rank;
-	int		max_rank;
+	int	rank;
+	int	chunk_size;
+	int	pushed;
 
-	size = stack_size(*a);
-	bucket_size = 1;
-	while (bucket_size * bucket_size <= size)
-		bucket_size++;
-	bucket_size = bucket_size - 1;
-	min_rank = 1;
-	max_rank = bucket_size;
-	while (min_rank <= size)
+	chunk_size = 1;
+	while (chunk_size * chunk_size < size)
+		chunk_size++;
+	pushed = 0;
+	while (strct->a != NULL)
 	{
-		first_sort(a, b, min_rank, max_rank);
-		min_rank = max_rank + 1;
-		if (max_rank + bucket_size > size)
-			max_rank = size;
+		rank = get_rank(strct->a->num, sorted, size);
+		if (rank <= pushed + chunk_size)
+		{
+			pb(strct, benchmark);
+			pushed++;
+			if (rank < pushed - chunk_size / 2)
+				rb(strct, benchmark);
+		}
 		else
-			max_rank = max_rank + bucket_size;
+			ra(strct, benchmark);
 	}
-	while (size > 0)
-		size = back_a(a, b, size);
+}
+
+static int	find_max_pos(t_stack *stack, int *sorted, int size)
+{
+	int		max_rank;
+	int		rank;
+	int		pos;
+	int		max_pos;
+
+	max_rank = -1;
+	max_pos = 0;
+	pos = 0;
+	while (stack != NULL)
+	{
+		rank = get_rank(stack->num, sorted, size);
+		if (rank > max_rank)
+		{
+			max_rank = rank;
+			max_pos = pos;
+		}
+		stack = stack->next;
+		pos++;
+	}
+	return (max_pos);
+}
+
+static void	restore_stack(t_all *strct, t_bench *benchmark,
+		int *sorted, int size)
+{
+	size_t	stack_len;
+	int		max_pos;
+	int		i;
+
+	while (strct->b != NULL)
+	{
+		stack_len = stack_size(strct->b);
+		max_pos = find_max_pos(strct->b, sorted, size);
+		if (max_pos <= (int)stack_len / 2)
+		{
+			i = 0;
+			while (i++ < max_pos)
+				rb(strct, benchmark);
+		}
+		else
+		{
+			i = 0;
+			while (i++ < (int)stack_len - max_pos)
+				rrb(strct, benchmark);
+		}
+		pa(strct, benchmark);
+	}
+}
+
+void	medium_sort(t_all *strct, t_bench *benchmark)
+{
+	size_t	size;
+	int		*sorted;
+
+	if (strct == NULL || strct->a == NULL)
+		return ;
+	size = stack_size(strct->a);
+	if (size < 2)
+		return ;
+	sorted = copy_sorted(strct->a, size);
+	if (sorted == NULL)
+		return ;
+	push_chunks(strct, benchmark, sorted, size);
+	restore_stack(strct, benchmark, sorted, size);
+	free(sorted);
 }

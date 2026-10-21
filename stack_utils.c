@@ -1,28 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_size.c                                       :+:      :+:    :+:   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/17 00:17:50 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/21 12:32:14 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include "push_swap.h"
+#include "push_swap.h"
 
-size_t	stack_size(t_stack *stack)
+t_stack	*create_new_node(int num)
 {
-	size_t	size;
-	t_stack	*current;
+	t_stack	*node;
 
-	size = 0;
-	current = stack;
-	while (current != NULL)
-	{
-		size++;
-		current = current->next;
-	}
-	return (size);
+	node = malloc(sizeof(t_stack));
+	if (node == NULL)
+		return (NULL);
+	node->num = num;
+	node->next = NULL;
+	return (node);
+}
+
+t_stack	*last_node(t_stack *stack)
+{
+	while (stack->next != NULL)
+		stack = stack->next;
+	return (stack);
+}
+
+void	free_node(t_stack *stack)
+{
+	free(stack);
 }
