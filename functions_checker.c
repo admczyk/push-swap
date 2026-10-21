@@ -3,27 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   functions_checker.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-<<<<<<< HEAD:functions_checker.c
 /*   Created: 2026/08/28 23:50:41 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/20 23:52:17 by mirychel         ###   ########.fr       */
-=======
-/*   Created: 2026/10/18 01:55:42 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/20 03:36:04 by kadamczy         ###   ########.fr       */
->>>>>>> a46b35a22f709be10e41a4811e241e1a57800f3c:check_input.c
+/*   Updated: 2026/10/21 11:44:56 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 #include "push_swap.h"
+# include <stdlib.h>
 
-// static void	free_tab(char **tab, size_t i)
-// {
-// 	while (i > 0)
-// 		free(tab[--i]);
-// 	free(tab);
-// }
+static void	free_tab(char **tab, size_t i)
+{
+	while (i > 0)
+		free(tab[--i]);
+	free(tab);
+}
 
 int	check_duplicates(char **result, int count)
 {

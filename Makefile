@@ -1,6 +1,6 @@
 NAME = push_swap
 
-SRC = check_duplicates.c\
+SRC = functions_checker.c \
 	  complex_algorithm.c \
 	  disorder_metric.c \
 	  ft_putend_fd.c \
