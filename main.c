@@ -15,65 +15,65 @@
 
 int main(int argc, char **argv)
 {
-    if (argc < 2)
-        return (0);
-    
-    t_all *stacks;
-    t_bench *benchmark;
-    t_config *config;
-    int err;
+	if (argc < 2)
+		return (0);
 
-    err = 0;
+	t_all *stacks;
+	t_bench *benchmark;
+	t_config *config;
+	int err;
 
-    config = create_config(argv);
-    if (config == NULL)
-    {
-        ft_putendl_fd("Error", 2, 1);
-        return (1);
-    }
+	err = 0;
 
-    if (!config || argc - config->idx < 1)
-    {
-        free(config);
-        ft_putendl_fd("Error", 2, 1);
-        return (1);
-    }
-    
-    // DO OGARNIECIA TUTAJ
-    argc = argc - config->idx + 1;
-    argv = argv + config->idx - 1;
+	config = create_config(argv);
+	if (config == NULL)
+	{
+		ft_putendl_fd("Error", 2, 1);
+		return (1);
+	}
 
-    err = check_input(argc, argv, config);
-    if (err != 0)
-    {
-        free(config);
-        ft_putendl_fd("Error", 2, 1);
-        return (1);
-    }
+	if (!config || argc - config->idx < 1)
+	{
+		free(config);
+		ft_putendl_fd("Error", 2, 1);
+		return (1);
+	}
 
-    stacks = create_stacks(config);
-    if (!stacks)
-    {
-        free(config->numbers);
-        free(config);
-        ft_putendl_fd("Error", 2, 1);
-        return (1);
-    }
+	// DO OGARNIECIA TUTAJ
+	argc = argc - config->idx + 1;
+	argv = argv + config->idx - 1;
 
-    benchmark = create_benchmark(config, stacks);
-    if (!benchmark)
-    {
-        free(config);
-        ft_putendl_fd("Error", 2, 1);
-        return (1);
-    }
+	err = check_input(argc, argv, config);
+	if (err != 0)
+	{
+		free(config);
+		ft_putendl_fd("Error", 2, 1);
+		return (1);
+	}
 
-    choose_algorithm(stacks, config, benchmark);
+	stacks = create_stacks(config);
+	if (!stacks)
+	{
+		free(config->numbers);
+		free(config);
+		ft_putendl_fd("Error", 2, 1);
+		return (1);
+	}
 
-    if (config->benchmark_flag == 1)
-        display_benchmark(benchmark);
+	benchmark = create_benchmark(config, stacks);
+	if (!benchmark)
+	{
+		free(config);
+		ft_putendl_fd("Error", 2, 1);
+		return (1);
+	}
 
-    // TODO: Zwolnienie pamięci stosów i config na koniec programu przed return (0)
-    // ----------------------------------------------------------------------------
-    return (0);
+	choose_algorithm(stacks, config, benchmark);
+
+	if (config->benchmark_flag == 1)
+		display_benchmark(benchmark);
+
+	// TODO: Zwolnienie pamięci stosów i config na koniec programu przed return (0)
+	// ----------------------------------------------------------------------------
+	return (0);
 }

@@ -19,7 +19,6 @@ int	get_max_bit_size(int size)
 
 	if (size <= 1)
 		return (0);
-
 	max_val = size - 1;
 	max_bits = 0;
 	while (max_val >> max_bits != 0)
@@ -36,12 +35,10 @@ void	complex_radix(t_all *stacks, t_bench *benchmark)
 
 	if (!stacks || !stacks->A || !benchmark)
 		return ;
-
 	size = 0;
 	max_bit_size = 0;
 	size = stack_size(stacks->A);
 	max_bit_size = get_max_bit_size(size);
-
 	i = 0;
 	while (i < max_bit_size)
 	{
@@ -73,7 +70,6 @@ int	*normalization_sort(t_all *stacks, int size)
 	sorted_nums = malloc(sizeof(int) * size);
 	if (sorted_nums == NULL)
 		return (NULL);
-
 	i = 0;
 	temp = stacks->A;
 	while (temp != NULL && i < size)
@@ -82,7 +78,6 @@ int	*normalization_sort(t_all *stacks, int size)
 		temp = temp->next;
 		i++;
 	}
-
 	i = 0;
 	while (i < size)
 	{
@@ -111,11 +106,9 @@ int	*normalized_nums(t_all *stacks, int *sorted_nums, int size)
 
 	if (sorted_nums == NULL)
 		return (NULL);
-
 	norm_nums = malloc(sizeof(int) * size);
 	if (norm_nums == NULL)
 		return (NULL);
-
 	i = 0;
 	temp = stacks->A;
 	while (temp != NULL && i < size)
@@ -134,41 +127,4 @@ int	*normalized_nums(t_all *stacks, int *sorted_nums, int size)
 		i++;
 	}
 	return (norm_nums);
-}
-
-t_all	*replace_nums(t_all *stacks, int *norm_nums)
-{
-	t_stack	*temp;
-	int		i;
-
-	if (stacks == NULL || stacks->A == NULL || norm_nums == NULL)
-		return (stacks);
-
-	i = 0;
-	temp = stacks->A;
-	while (temp != NULL)
-	{
-		temp->num = norm_nums[i];
-		temp = temp->next;
-		i++;
-	}
-	return (stacks);
-}
-
-void	complex(t_all *stacks, t_bench *benchmark)
-{
-	int	size;
-	int	*num;
-	int	*norm;
-
-	size = stack_size(stacks->A);
-	num = normalization_sort(stacks, size);
-	norm = normalized_nums(stacks, num, size);
-
-	stacks = replace_nums(stacks, norm);
-
-	complex_radix(stacks, benchmark);
-
-	free(num);
-	free(norm);
 }
