@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:36:44 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/21 20:23:23 by mirychel         ###   ########.fr       */
+/*   Updated: 2026/10/22 20:45:09 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ int		get_max_bit_size(int size);
 void	complex_radix(t_all *stacks, t_bench *benchmark);
 int		*normalization_sort(t_all *stacks, int size);
 int		*normalized_nums(t_all *stacks, int *sorted_nums, int size);
+void	norm_nums_to_org_place(t_all *stacks, int *sorted, int *norm, int size);
+void	bubble_sort(int *tab, int size);
 int		*copy_sorted(t_stack *stack, int size);
 void	set_o_notation(t_confg *config, t_bench *benchmark);
 void	set_strategy(t_confg *config, t_bench *benchmark);
@@ -124,4 +126,8 @@ t_stack	*create_new_node(int num);
 t_stack	*last_node(t_stack *stack);
 void	free_node(t_stack *stack);
 
+void	free_config(t_confg *config);
+void	free_benchmark(t_bench *benchmark);
+void	free_stack(t_stack *stack);
+void	free_stack_struct(t_all *stacks);
 #endif

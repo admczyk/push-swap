@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 15:56:34 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/21 12:32:14 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/22 20:40:07 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,4 @@ t_stack	*last_node(t_stack *stack)
 	while (stack->next != NULL)
 		stack = stack->next;
 	return (stack);
-}
-
-void	free_node(t_stack *stack)
-{
-	free(stack);
 }

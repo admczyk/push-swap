@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 17:59:11 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/21 19:00:35 by mirychel         ###   ########.fr       */
+/*   Updated: 2026/10/22 20:50:58 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,16 @@ int	main(int argc, char **argv)
 		return (ft_putendl_fd("Error", 2, 1), 1);
 	err = check_input(argc, argv, config);
 	if (err)
-		return (free(config), ft_putendl_fd("Error", 2, 1), 1);
+		return (free_config(config), ft_putendl_fd("Error", 2, 1), 1);
 	if (init_stacks(config, &stacks))
-		return (free(config->numbers), free(config),
+		return (free_config(config),
 			ft_putendl_fd("Error", 2, 1), 1);
 	benchmark = create_benchmark(config, stacks);
 	if (!benchmark)
-		return (free(config), ft_putendl_fd("Error", 2, 1), 1);
+		return (free_config(config), ft_putendl_fd("Error", 2, 1), 1);
 	choose_algorithm(stacks, config, benchmark);
 	if (config->benchmark_flag == 1)
 		display_benchmark(benchmark);
-	return (0);
+	return (free_config(config), free_benchmark(benchmark),
+		free_stack_struct(stacks), 0);
 }

@@ -24,6 +24,7 @@ SRC = functions_checker.c \
 	  simple_sort.c \
 	  stack_utils.c \
 	  swap.c \
+	  free_memory.c \
 
 OBJ = ${SRC:.c=.o}
 

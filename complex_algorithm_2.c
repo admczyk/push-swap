@@ -3,31 +3,56 @@
 /*                                                        :::      ::::::::   */
 /*   complex_algorithm_2.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 23:56:05 by mirychel          #+#    #+#             */
-/*   Updated: 2026/10/21 12:30:54 by kadamczy         ###   ########.fr       */
+/*   Updated: 2026/10/22 20:41:43 by kadamczy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_all	*replace_nums(t_all *stacks, int *norm_nums)
+int	get_max_bit_size(int size)
 {
-	t_stack	*temp;
-	int		i;
+	int	max_val;
+	int	max_bits;
 
-	if (stacks == NULL || stacks->a == NULL || norm_nums == NULL)
-		return (stacks);
-	i = 0;
-	temp = stacks->a;
-	while (temp != NULL)
+	if (size <= 1)
+		return (0);
+	max_val = size - 1;
+	max_bits = 0;
+	while (max_val >> max_bits != 0)
+		max_bits++;
+	return (max_bits);
+}
+
+void	complex_radix(t_all *stacks, t_bench *benchmark)
+{
+	int	size;
+	int	max_bit_size;
+	int	i;
+	int	j;
+
+	if (!stacks || !stacks->a || !benchmark)
+		return ;
+	size = stack_size(stacks->a);
+	max_bit_size = get_max_bit_size(size);
+	i = -1;
+	while (++i < max_bit_size)
 	{
-		temp->num = norm_nums[i];
-		temp = temp->next;
-		i++;
+		j = -1;
+		while (++j < size)
+		{
+			if (!stacks->a)
+				break ;
+			if (((stacks->a->num >> i) & 1) == 0)
+				pb(stacks, benchmark);
+			else
+				ra(stacks, benchmark);
+		}
+		while (stack_size(stacks->b) > 0)
+			pa(stacks, benchmark);
 	}
-	return (stacks);
 }
 
 void	complex(t_all *stacks, t_bench *benchmark)
