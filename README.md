@@ -202,8 +202,8 @@ Benchmarking makes it possible to compare strategies and investigate how input o
 | `ft_split.c` | Splitting a string into arguments. |
 | `simple_sort.c` | Simple sorting strategy. |
 | `medium_sort.c` | Medium chunk-based sorting strategy. |
-| `complex_algorithm.c` | Rank normalization and preparation for radix sorting. |
-| `complex_algorithm_2.c` | Complex radix sorting implementation. |
+| `complex_helper.c` | Rank normalization and preparation for radix sorting. |
+| `complex_algorithm.c` | Complex radix sorting implementation. |
 | `choose_algorithm.c` | Adaptive algorithm selection. |
 | `disorder_metric.c` | Disorder calculation. |
 | `sort_little.c` | Specialized sorting routines for small stacks. |

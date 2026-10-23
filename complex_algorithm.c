@@ -3,112 +3,69 @@
 /*                                                        :::      ::::::::   */
 /*   complex_algorithm.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kadamczy <kadamczy@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: mirychel <mirychel@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/06 17:32:41 by kadamczy          #+#    #+#             */
-/*   Updated: 2026/10/22 20:54:26 by kadamczy         ###   ########.fr       */
+/*   Created: 2026/10/20 23:56:05 by mirychel          #+#    #+#             */
+/*   Updated: 2026/10/23 18:26:51 by mirychel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_all	*replace_nums(t_all *stacks, int *norm_nums)
+int	get_max_bit_size(int size)
 {
-	t_stack	*temp;
-	int		i;
+	int	max_val;
+	int	max_bits;
 
-	if (stacks == NULL || stacks->a == NULL || norm_nums == NULL)
-		return (stacks);
-	i = 0;
-	temp = stacks->a;
-	while (temp != NULL)
-	{
-		temp->num = norm_nums[i];
-		temp = temp->next;
-		i++;
-	}
-	return (stacks);
+	if (size <= 1)
+		return (0);
+	max_val = size - 1;
+	max_bits = 0;
+	while (max_val >> max_bits != 0)
+		max_bits++;
+	return (max_bits);
 }
 
-void	bubble_sort(int *tab, int size)
+void	complex_radix(t_all *stacks, t_bench *benchmark)
 {
-	int		i;
-	int		j;
-	int		tmp;
+	int	size;
+	int	max_bit_size;
+	int	i;
+	int	j;
 
-	i = 0;
-	tmp = 0;
-	while (i < size)
+	if (!stacks || !stacks->a || !benchmark)
+		return ;
+	size = stack_size(stacks->a);
+	max_bit_size = get_max_bit_size(size);
+	i = -1;
+	while (++i < max_bit_size)
 	{
-		j = 0;
-		while (j < size)
+		j = -1;
+		while (++j < size)
 		{
-			if (tab[i] < tab[j])
-			{
-				tmp = tab[j];
-				tab[j] = tab[i];
-				tab[i] = tmp;
-			}
-			j++;
+			if (!stacks->a)
+				break ;
+			if (((stacks->a->num >> i) & 1) == 0)
+				pb(stacks, benchmark);
+			else
+				ra(stacks, benchmark);
 		}
-		i++;
+		while (stack_size(stacks->b) > 0)
+			pa(stacks, benchmark);
 	}
 }
 
-int	*normalization_sort(t_all *stacks, int size)
+void	complex(t_all *stacks, t_bench *benchmark)
 {
-	t_stack	*temp;
-	int		*sorted_nums;
-	int		i;
+	int	size;
+	int	*num;
+	int	*norm;
 
-	sorted_nums = malloc(sizeof(int) * size);
-	if (!sorted_nums)
-		return (NULL);
-	i = 0;
-	temp = stacks->a;
-	while (temp != NULL && i < size)
-	{
-		sorted_nums[i++] = temp->num;
-		temp = temp->next;
-	}
-	bubble_sort(sorted_nums, size);
-	return (sorted_nums);
-}
-
-void	norm_nums_to_org_place(t_all *stacks, int *sorted, int *norm, int size)
-{
-	t_stack	*temp;
-	int		i;
-	int		j;
-
-	i = 0;
-	temp = stacks->a;
-	while (temp != NULL && i < size)
-	{
-		j = 0;
-		while (j < size)
-		{
-			if (temp->num == sorted[j])
-			{
-				norm[i] = j;
-				j = size - 1;
-			}
-			j++;
-		}
-		temp = temp->next;
-		i++;
-	}
-}
-
-int	*normalized_nums(t_all *stacks, int *sorted_nums, int size)
-{
-	int		*norm_nums;
-
-	if (!sorted_nums)
-		return (NULL);
-	norm_nums = malloc(sizeof(int) * size);
-	if (!norm_nums)
-		return (NULL);
-	norm_nums_to_org_place(stacks, sorted_nums, norm_nums, size);
-	return (norm_nums);
+	size = stack_size(stacks->a);
+	num = normalization_sort(stacks, size);
+	norm = normalized_nums(stacks, num, size);
+	stacks = replace_nums(stacks, norm);
+	complex_radix(stacks, benchmark);
+	free(num);
+	free(norm);
 }

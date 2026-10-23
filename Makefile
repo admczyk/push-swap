@@ -2,7 +2,7 @@ NAME = push_swap
 
 SRC = functions_checker.c \
 	  complex_algorithm.c \
-	  complex_algorithm_2.c \
+	  complex_helper.c \
 	  copy_sorted.c \
 	  disorder_metric.c \
 	  ft_split.c \
