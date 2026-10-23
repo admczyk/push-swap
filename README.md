@@ -1,29 +1,24 @@
+
 *This project has been created as part of the 42 curriculum by mirychel, kadamczy.*
 
 # push_swap
 
 ## Description
 
-`push_swap` is a sorting algorithm project from the 42 curriculum. The goal is to sort a list of integers in ascending order using two stacks, a and b, and a limited set of stack operations.
+`push_swap` is a sorting project from the 42 curriculum. Its goal is to sort a sequence of integers in ascending order using two stacks, `a` and `b`, and a restricted set of stack operations.
 
-The program must generate a sequence of operations that sorts the numbers while minimizing the number of instructions.
+The program generates a sequence of instructions that transforms the initial stack into a sorted stack while aiming to minimize the number of operations.
 
-The project explores algorithm complexity, linked lists, stack manipulation, input validation, and the trade-off between algorithm simplicity and efficiency.
+The project explores sorting algorithms, linked lists, stack manipulation, input validation, algorithmic complexity, and performance measurement.
 
-### Available strategies
+### Features
 
-The project includes four sorting strategies:
-
-- **Simple** — a bubble-sort-based approach with a time complexity of O(n²).
-- **Medium** — a chunk-based sorting approach using groups of approximately √n elements, targeting O(n√n) complexity.
-- **Complex** — a pivot-based partitioning approach inspired by quicksort, targeting O(n log n) complexity.
-- **Adaptive** — selects a sorting strategy based on the initial disorder of the input.
-
-The adaptive strategy uses the following thresholds:
-
-- Disorder below 0.2: Simple strategy.
-- Disorder from 0.2 to below 0.5: Medium strategy.
-- Disorder of 0.5 or higher: Complex strategy.
+- Simple, Medium, Complex, and Adaptive sorting strategies.
+- Specialized routines for small inputs.
+- Input parsing and validation.
+- Stack operations following the `push_swap` rules.
+- Optional benchmarking with `--bench`.
+- Disorder measurement and operation statistics.
 
 ## Instructions
 
@@ -35,9 +30,9 @@ Compile the project from the root directory of the repository:
 make
 ```
 
-The Makefile should compile the source files and produce the `push_swap` executable.
+This creates the `push_swap` executable.
 
-Other Makefile rules:
+The Makefile also provides the following rules:
 
 ```bash
 make clean
@@ -45,114 +40,238 @@ make fclean
 make re
 ```
 
-- `clean` removes object files.
-- `fclean` removes object files and the compiled program.
-- `re` rebuilds the project from scratch.
+- `make clean` removes object files.
+- `make fclean` removes object files and the executable.
+- `make re` rebuilds the project from scratch.
 
 ### Execution
 
-Choose a sorting strategy by passing its flag before the input numbers.
+The program accepts integers as arguments. A strategy flag can be used to select the sorting algorithm. If no strategy is specified, the Adaptive strategy is used.
+
+Examples:
 
 ```bash
+./push_swap 4 2 5 1 3
 ./push_swap --simple 3 2 1
 ./push_swap --medium 5 1 4 2 3
 ./push_swap --complex 8 3 6 1 5 2
 ./push_swap --adaptive 4 1 3 2
 ```
 
-The program should print the operations required to sort the stack.
+A sequence can also be supplied as a single quoted argument:
 
-To benchmark the selected strategy, use the `--bench` option according to the project's argument syntax. Benchmark information should be written to standard error so that the operation sequence on standard output remains usable.
-
-### Error handling
-
-The program should validate its input, including invalid integers, duplicate values, and integer overflow.
-
-Invalid input should produce:
-
-```text
-Error
+```bash
+./push_swap "4 2 5 1 3"
 ```
 
-The error message must be written to standard error.
+To display benchmark statistics, use `--bench`:
+
+```bash
+./push_swap --bench --adaptive 8 3 6 1 5 2
+```
+
+The program prints sorting operations to standard output. Benchmark information is intended to be displayed separately on standard error.
+
+### Input validation
+
+The program validates its input before sorting. Arguments must represent valid integers within the range of a signed 32-bit integer, and duplicate values are not allowed.
+
+Invalid input should produce an `Error` message on standard error.
+
+### Stack operations
+
+The program uses the following operations:
+
+| Operation | Description |
+|---|---|
+| `sa` | Swap the first two elements of stack A. |
+| `sb` | Swap the first two elements of stack B. |
+| `ss` | Swap the first two elements of both stacks. |
+| `pa` | Push the top element of B onto A. |
+| `pb` | Push the top element of A onto B. |
+| `ra` | Rotate stack A upwards. |
+| `rb` | Rotate stack B upwards. |
+| `rr` | Rotate both stacks upwards. |
+| `rra` | Reverse-rotate stack A. |
+| `rrb` | Reverse-rotate stack B. |
+| `rrr` | Reverse-rotate both stacks. |
 
 ## Algorithms
 
-### Simple — Bubble Sort
+The project implements three explicit sorting strategies and an Adaptive strategy that selects an algorithm based on the initial disorder of the input. Specialized routines are used for small stacks.
 
-The Simple strategy uses adjacent comparisons and swaps to gradually order the elements. Stack rotations allow the algorithm to examine different elements, while push operations move elements between stacks.
+### 1. Simple — Quadratic Sorting
 
-Bubble sort is straightforward to understand and implement, making it suitable for small inputs. Its main disadvantage is its quadratic time complexity, O(n²), which makes it inefficient for large lists.
+**Implementation:** `simple_sort.c`
 
-### Medium — Chunk-Based Sorting
+The Simple strategy sorts the stack through repeated comparisons and stack operations. It uses adjacent-element comparisons, swaps, rotations, and temporary transfers between stacks to progressively arrange the elements.
 
-The Medium strategy divides the input into groups, or chunks, based on the ranks of the numbers. The approximate chunk size is √n, where n is the number of elements.
+- **Target complexity:** O(n²).
+- **Advantages:** straightforward logic and suitable for small inputs.
+- **Disadvantages:** the number of operations grows quickly for larger inputs.
 
-Elements belonging to the current chunk are moved from stack a to stack b. The algorithm then retrieves elements from b in the required order, using rotations to bring the next element into position.
+### 2. Medium — Chunk-Based Sorting
 
-This approach reduces the amount of work compared with a simple quadratic strategy on larger inputs. Its target complexity is O(n√n).
+**Implementation:** `medium_sort.c`
 
-### Complex — Pivot-Based Partitioning
+The Medium strategy creates a sorted copy of the input and uses the sorted order to determine the rank of each value. It divides the ranks into chunks of approximately √n elements.
 
-The Complex strategy uses a pivot to partition elements into groups. Elements are moved between stacks according to their values relative to the pivot, and rotations help position elements for subsequent operations.
+Elements belonging to the current chunk are pushed from A to B. Rotations help position elements so that they can be retrieved in a useful order. This process continues until the elements have been transferred back to A in ascending order.
 
-The process is repeated recursively or through equivalent partitioning steps until the stacks can be combined into a sorted sequence.
+- **Target complexity:** O(n√n) as a design target.
+- **Advantages:** reduces the work required compared with repeated quadratic sorting.
+- **Disadvantages:** requires chunk management, rank lookup, and additional stack rotations.
 
-The intended average time complexity is O(n log n), although actual performance depends on pivot selection, input order, and the number of stack operations.
+The actual number of instructions depends on the input order and the positions of elements in the stacks.
 
-### Adaptive — Disorder-Based Selection
+### 3. Complex — Binary Radix Sort
 
-The Adaptive strategy estimates how far the input is from ascending order. It compares out-of-order pairs with the total number of pairs to obtain a normalized disorder value.
+**Implementation:** `complex_algorithm.c`, `complex_algorithm_2.c`
 
-Based on this value, the program selects Simple, Medium, or Complex. The purpose is to use a straightforward algorithm for inputs that benefit from it and a more scalable strategy when the input is more disordered.
+The Complex strategy uses binary radix sort. Before sorting, the original values are mapped to ranks according to their positions in a sorted copy. This process is known as rank normalization or coordinate compression.
 
-## Stack Operations
+The algorithm then processes the bits of the normalized ranks, starting with the least significant bit:
 
-The program uses the operations defined by the project subject:
+1. Inspect the current bit of the element at the top of A.
+2. If the bit is `0`, push the element to B.
+3. If the bit is `1`, rotate A.
+4. After processing the elements in A, push the elements from B back to A.
+5. Repeat the process for each bit needed to represent the largest rank.
 
-- `sa`, `sb`, `ss` — swap the first two elements of stack a, stack b, or both.
-- `pa`, `pb` — push the top element from one stack to the other.
-- `ra`, `rb`, `rr` — rotate stack a, stack b, or both.
-- `rra`, `rrb`, `rrr` — reverse-rotate stack a, stack b, or both.
+Once all bit positions have been processed, the ranks are sorted. Because rank normalization preserves the relative order of the original values, the original integers are sorted as well.
 
-These operations are the building blocks of every sorting strategy.
+- **Time complexity:** O(n log n) for the radix passes, with linear work per bit.
+- **Advantages:** predictable performance and good scalability for larger inputs.
+- **Disadvantages:** requires rank normalization and multiple bit-processing passes.
+
+The complexity describes the algorithmic work, not the exact number of `push_swap` instructions.
+
+### 4. Adaptive — Disorder-Based Selection
+
+**Implementation:** `choose_algorithm.c`, `disorder_metric.c`
+
+The Adaptive strategy calculates a disorder score to estimate how far the input is from ascending order. It counts pairs of elements that appear in the wrong relative order and expresses the result as a percentage of all possible pairs.
+
+For distinct values:
+
+- An already sorted sequence has a disorder score of 0%.
+- A sequence in descending order has a disorder score of 100%.
+
+The current thresholds are:
+
+| Disorder score | Selected strategy |
+|---|---|
+| Below 20% | Simple |
+| From 20% to below 50% | Medium |
+| 50% or above | Complex |
+
+The intention is to select a strategy appropriate to the initial arrangement of the input.
+
+Calculating disorder requires O(n²) pair comparisons. This preprocessing cost should be considered when evaluating the overall runtime of the Adaptive strategy.
+
+### Small Inputs
+
+**Implementation:** `sort_little.c`
+
+Dedicated routines handle small stacks without running a general sorting algorithm.
+
+The implementation includes specialized functions for two, three, and up to five elements. These routines use a small number of stack operations to arrange the values efficiently.
+
+## Benchmarking
+
+The optional `--bench` flag enables performance reporting.
+
+Benchmark information includes:
+
+- Initial disorder percentage.
+- Selected sorting strategy.
+- Algorithm complexity label.
+- Total operation count.
+- Counts of push, swap, rotate, and reverse-rotate operations.
+
+Benchmarking makes it possible to compare strategies and investigate how input ordering affects their performance.
+
+## Project Structure
+
+| File | Responsibility |
+|---|---|
+| `main.c` | Program entry point and execution flow. |
+| `push_swap.h` | Shared structures, constants, and function declarations. |
+| `parse_args.c` | Argument parsing. |
+| `functions_checker.c` | Input validation and duplicate checking. |
+| `ft_split.c` | Splitting a string into arguments. |
+| `simple_sort.c` | Simple sorting strategy. |
+| `medium_sort.c` | Medium chunk-based sorting strategy. |
+| `complex_algorithm.c` | Rank normalization and preparation for radix sorting. |
+| `complex_algorithm_2.c` | Complex radix sorting implementation. |
+| `choose_algorithm.c` | Adaptive algorithm selection. |
+| `disorder_metric.c` | Disorder calculation. |
+| `sort_little.c` | Specialized sorting routines for small stacks. |
+| `swap.c` | Swap operations. |
+| `push.c` | Push operations. |
+| `rotate.c` | Rotation operations. |
+| `rev_rotate.c` | Reverse-rotation operations. |
+| `stack_utils.c` | Stack-related helper functions. |
+| `create_stacks.c` | Stack construction helpers. |
+| `copy_sorted.c` | Sorted-copy creation. |
+| `create_config.c` | Configuration and option handling. |
+| `create_benchmark.c` | Benchmark initialization and metadata. |
+| `display_benchmark.c` | Benchmark output. |
+| `free_memory.c` | Memory cleanup. |
+| `libft_hepler.c` | Shared string utilities reused from the team's previous library. |
+| `libft_helper_counting.c` | Shared numeric helpers reused from the team's previous library. |
+| `libft_helper_counting_2.c` | Shared numeric and output helpers reused from the team's previous library. |
+| `Makefile` | Compilation and cleanup rules. |
 
 ## Team Contributions
 
-This project is developed by two learners.
+The project was developed collaboratively by two students. File ownership is based on the creation and modification information in the source-file headers. Some files were modified by both contributors during integration.
 
 ### mirychel
 
-- Implementation of `pa` and `pb`.
-- Implementation of `rra`, `rrb`, and `rrr`.
-- Simple sorting strategy.
-- Medium sorting strategy.
-- Argument parsing and input validation.
-- Error handling and Makefile integration.
+Main contributions:
+
+- Simple sorting strategy (`simple_sort.c`).
+- Medium chunk-based sorting strategy (`medium_sort.c`).
+- Specialized sorting routines for small inputs (`sort_little.c`).
+- Argument parsing and input validation (`parse_args.c`, `functions_checker.c`).
+- Sorted-copy helper (`copy_sorted.c`).
+- Initial implementation of `main.c` and `complex_algorithm_2.c`.
+- Modifications and integration of configuration, benchmark, stack-operation, and helper files.
 
 ### kadamczy
 
-- Implementation of `sa`, `sb`, and `ss`.
-- Implementation of `ra`, `rb`, and `rr`.
-- Disorder metric.
-- Complex sorting strategy.
-- Adaptive strategy.
-- Checker and visualization components.
+Main contributions:
 
-Both contributors are responsible for integrating their components and ensuring that the project works as a whole.
+- Swap and rotation operations (`swap.c`, `rotate.c`, `rev_rotate.c`).
+- Disorder calculation (`disorder_metric.c`).
+- Rank normalization and binary radix sorting (`complex_algorithm.c`, `complex_algorithm_2.c`).
+- Stack utilities and memory management (`stack_utils.c`, `free_memory.c`).
+- Argument splitting (`ft_split.c`).
+- Initial implementation of configuration and benchmark-related files.
+
+### Shared Code
+
+The project reuses helper functions from a previously developed library. These files are treated as shared code and are not assigned to an individual contributor:
+
+- `libft_hepler.c`
+- `libft_helper_counting.c`
+- `libft_helper_counting_2.c`
+
+Both contributors integrated and used these utilities in the project.
 
 ## Resources
 
-The following resources are useful for understanding the algorithms, C programming, and the project requirements:
+- [42 School](https://42.fr/) — curriculum and project requirements.
+- [C language reference](https://en.cppreference.com/w/c) — language documentation.
+- [GNU Make Manual](https://www.gnu.org/software/make/manual/) — compilation and build automation.
+- [Radix sort](https://en.wikipedia.org/wiki/Radix_sort) — explanation of radix sorting.
+- [Binary search](https://en.wikipedia.org/wiki/Binary_search) — explanation of binary search.
+- [Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) — explanation of adjacent-comparison sorting.
+- The official `push_swap` subject and 42 learning materials.
 
-- [The C Programming Language — cppreference](https://en.cppreference.com/w/c)
-- [GNU Make Manual](https://www.gnu.org/software/make/manual/)
-- [Bubble Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/)
-- [Quicksort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/)
-- The official `push_swap` subject and the 42 curriculum materials.
+### AI Usage
 
-### AI usage
+AI tools were used as learning and development support throughout the project. They helped explain sorting algorithms, data structures, algorithmic complexity, and C programming concepts. AI assistance was also used to investigate potential errors, discuss debugging approaches, review code, and improve the organization and clarity of the README.
 
-AI tools were used as learning and development support. They helped explain algorithm concepts and time complexity, review code, identify potential programming errors, and organize the README documentation.
-
-AI assistance was used to support understanding and debugging. The implementation, testing, integration, and verification of the final project remain the responsibility of the team.
+The contributors remain responsible for understanding, integrating, testing, and verifying the submitted implementation.
