@@ -112,7 +112,7 @@ The Simple strategy sorts the stack through repeated comparisons and stack opera
 
 ### 2. Medium — Chunk-Based Sorting
 
-**Implementation:** `medium_sort.c`
+**Implementation:** `medium_sort.c`, `copy_sorted.c`
 
 The Medium strategy creates a sorted copy of the input and uses the sorted order to determine the rank of each value. It divides the ranks into chunks of approximately √n elements.
 
@@ -126,7 +126,7 @@ The actual number of instructions depends on the input order and the positions o
 
 ### 3. Complex — Binary Radix Sort
 
-**Implementation:** `complex_algorithm.c`, `complex_algorithm_2.c`
+**Implementation:** `complex_algorithm.c`, `complex_helper.c`
 
 The Complex strategy uses binary radix sort. Before sorting, the original values are mapped to ranks according to their positions in a sorted copy. This process is known as rank normalization or coordinate compression.
 
